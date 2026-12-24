@@ -1,0 +1,2768 @@
+# Copyright (C) 2026 Boxback
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Boxback Returns for WooCommerce 2.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/boxback-returns-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T15:51:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: boxback-returns-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: boxback-returns-for-woocommerce.php
+msgid "Boxback Returns for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: boxback-returns-for-woocommerce.php
+msgid "https://tryboxback.com"
+msgstr ""
+
+#. Description of the plugin
+#: boxback-returns-for-woocommerce.php
+msgid "Returns, refunds and store credit, all inside WooCommerce. Shoppers file a return from their account or a guest link; you approve, send a label and pay it out from one queue in wp-admin. Free, no account, no outside service."
+msgstr ""
+
+#. Author of the plugin
+#: boxback-returns-for-woocommerce.php
+#: includes/class-returnos-admin.php:1830
+#: templates/admin/setup-done.php:71
+#: templates/admin/setup.php:80
+msgid "Boxback"
+msgstr ""
+
+#: includes/class-returnos-account.php:100
+#: includes/class-returnos-account.php:115
+#: includes/class-returnos-admin.php:130
+#: includes/class-returnos-admin.php:138
+#: includes/class-returnos-admin.php:266
+#: includes/class-returnos-admin.php:353
+msgid "Returns"
+msgstr ""
+
+#: includes/class-returnos-account.php:249
+#: includes/class-returnos-account.php:690
+msgid "That order could not be found."
+msgstr ""
+
+#. translators: %d: length of the return window in days
+#: includes/class-returnos-account.php:419
+#, php-format
+msgid "The %d-day return window for this order has closed."
+msgstr ""
+
+#: includes/class-returnos-account.php:425
+msgid "Every item on this order has already been requested for return."
+msgstr ""
+
+#: includes/class-returnos-account.php:428
+msgid "This order is not eligible for a return."
+msgstr ""
+
+#: includes/class-returnos-account.php:539
+#: templates/myaccount/returns.php:139
+msgid "Request return"
+msgstr ""
+
+#: includes/class-returnos-account.php:558
+msgid "Request a return"
+msgstr ""
+
+#: includes/class-returnos-account.php:593
+msgid "Need to return something?"
+msgstr ""
+
+#: includes/class-returnos-account.php:600
+msgid "Need to return something? Start a return →"
+msgstr ""
+
+#: includes/class-returnos-account.php:625
+msgid "A refund to my original payment method"
+msgstr ""
+
+#: includes/class-returnos-account.php:632
+msgid "Store credit: a coupon code that covers these items and their tax"
+msgstr ""
+
+#: includes/class-returnos-account.php:633
+msgid "Store credit: a coupon code for the same amount"
+msgstr ""
+
+#: includes/class-returnos-account.php:665
+msgid "That form expired. Please try again."
+msgstr ""
+
+#: includes/class-returnos-account.php:724
+msgid "Please choose at least one item to return."
+msgstr ""
+
+#: includes/class-returnos-account.php:744
+msgid "That option is not available for this order. Please choose another."
+msgstr ""
+
+#: includes/class-returnos-account.php:799
+#: includes/class-returnos-withdrawal.php:249
+msgid "Another return for this order is being saved right now. Please try again in a moment."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-account.php:841
+#, php-format
+msgid "Your return request %s has been sent to the store."
+msgstr ""
+
+#: includes/class-returnos-account.php:873
+msgid "Some of these items were just included in another return. Please check your returns and try again."
+msgstr ""
+
+#: includes/class-returnos-account.php:897
+msgid "That photo could not be uploaded. Please attach a JPG, PNG or WebP image under 5 MB."
+msgstr ""
+
+#: includes/class-returnos-admin.php:63
+msgid "Nothing was saved: the server cut the form short (PHP max_input_vars is too low for this many fields). Ask your host to raise max_input_vars, then save again."
+msgstr ""
+
+#. translators: %s: link to the Permalinks settings screen
+#: includes/class-returnos-admin.php:183
+#, php-format
+msgid "Boxback needs pretty permalinks — with the Plain setting, the Returns page on My Account will not load. %s"
+msgstr ""
+
+#: includes/class-returnos-admin.php:184
+msgid "Change permalinks"
+msgstr ""
+
+#: includes/class-returnos-admin.php:220
+#: includes/class-returnos-admin.php:1063
+#: includes/class-returnos-setup.php:322
+#: includes/class-returnos-setup.php:466
+#: includes/class-returnos-setup.php:503
+msgid "You do not have permission to manage returns."
+msgstr ""
+
+#. translators: %s: number of return requests waiting for a decision
+#: includes/class-returnos-admin.php:275
+#, php-format
+msgid "%s pending"
+msgid_plural "%s pending"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-returnos-admin.php:311
+msgid "Export CSV"
+msgstr ""
+
+#. translators: %s: what the button does, such as Get Pro.
+#: includes/class-returnos-admin.php:316
+#, php-format
+msgid "(needs Boxback Pro: %s)"
+msgstr ""
+
+#: includes/class-returnos-admin.php:341
+msgid "Requests"
+msgstr ""
+
+#: includes/class-returnos-admin.php:342
+#: includes/class-returnos-admin.php:908
+#: includes/class-returnos-admin.php:953
+msgid "Revenue kept"
+msgstr ""
+
+#: includes/class-returnos-admin.php:343
+#: includes/class-returnos-admin.php:1022
+msgid "Settings"
+msgstr ""
+
+#: includes/class-returnos-admin.php:344
+#: includes/class-returnos-list-table.php:58
+#: includes/class-returnos-privacy.php:111
+#: templates/myaccount/returns.php:30
+#: templates/myaccount/returns.php:78
+msgid "Status"
+msgstr ""
+
+#: includes/class-returnos-admin.php:345
+#: includes/class-returnos-admin.php:743
+msgid "Pro"
+msgstr ""
+
+#: includes/class-returnos-admin.php:388
+msgid "Search returns"
+msgstr ""
+
+#: includes/class-returnos-admin.php:402
+msgid "Payouts owed"
+msgstr ""
+
+#. translators: %d: number of requests
+#: includes/class-returnos-admin.php:406
+#, php-format
+msgid "%d request to pay by hand"
+msgid_plural "%d requests to pay by hand"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-returnos-admin.php:413
+#: includes/functions-returnos.php:203
+msgid "Needs review"
+msgstr ""
+
+#: includes/class-returnos-admin.php:415
+msgid "Payouts with an unknown outcome"
+msgstr ""
+
+#: includes/class-returnos-admin.php:420
+msgid "Refunded, last 30 days"
+msgstr ""
+
+#: includes/class-returnos-admin.php:427
+msgid "Store credit, last 30 days"
+msgstr ""
+
+#: includes/class-returnos-admin.php:465
+#: includes/class-returnos-admin.php:1712
+#: includes/class-returnos-payout.php:134
+msgid "That request no longer exists."
+msgstr ""
+
+#: includes/class-returnos-admin.php:473
+#: includes/class-returnos-admin.php:1713
+#: includes/class-returnos-payout.php:163
+#: includes/class-returnos-payout.php:693
+msgid "The order behind this request has been deleted."
+msgstr ""
+
+#: includes/class-returnos-admin.php:532
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-returnos-admin.php:540
+msgid "Run the guided setup again"
+msgstr ""
+
+#: includes/class-returnos-admin.php:553
+msgid "You have unsaved changes"
+msgstr ""
+
+#: includes/class-returnos-admin.php:554
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-returnos-admin.php:571
+msgid "About Boxback Pro"
+msgstr ""
+
+#: includes/class-returnos-admin.php:574
+msgid "A separate add-on with exchanges, bonus store credit, auto-approve rules, return windows by category, a Revenue kept report and CSV export."
+msgstr ""
+
+#: includes/class-returnos-admin.php:576
+#: templates/admin/setup-done.php:116
+msgid "Learn more"
+msgstr ""
+
+#: includes/class-returnos-admin.php:577
+#: includes/class-returnos-admin.php:823
+#: includes/class-returnos-admin.php:864
+#: includes/class-returnos-admin.php:1005
+#: templates/admin/setup-done.php:108
+#: templates/admin/setup-done.php:116
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-returnos-admin.php:611
+msgid "Return policy"
+msgstr ""
+
+#: includes/class-returnos-admin.php:616
+msgid "Handling returns"
+msgstr ""
+
+#: includes/class-returnos-admin.php:621
+msgid "Smart auto-approve rules"
+msgstr ""
+
+#: includes/class-returnos-admin.php:626
+msgid "What customers can choose"
+msgstr ""
+
+#: includes/class-returnos-admin.php:631
+msgid "Credit bonus, fees and return windows"
+msgstr ""
+
+#: includes/class-returnos-admin.php:636
+msgid "Legal and data"
+msgstr ""
+
+#: includes/class-returnos-admin.php:658
+msgid "Settings sections"
+msgstr ""
+
+#: includes/class-returnos-admin.php:773
+msgid "Get Pro"
+msgstr ""
+
+#: includes/class-returnos-admin.php:789
+msgid "Update Boxback Pro to use this here"
+msgstr ""
+
+#: includes/class-returnos-admin.php:840
+msgid "Approve the easy returns on their own and hold the risky ones for you: by reason, amount, resolution, customer history, product or category."
+msgstr ""
+
+#: includes/class-returnos-admin.php:841
+msgid "Offer bonus store credit so customers keep the money in your shop, keep a restocking fee on refunds, give each category its own return window and mark final-sale products."
+msgstr ""
+
+#: includes/class-returnos-admin.php:842
+#: includes/class-returnos-admin.php:2016
+msgid "Let customers swap for another size, color or any product in the shop, with price differences charged or refunded for you."
+msgstr ""
+
+#: includes/class-returnos-admin.php:843
+msgid "See the revenue your returns kept: store credit, exchanges and fees, by reason and by product, with your return rate."
+msgstr ""
+
+#: includes/class-returnos-admin.php:855
+msgid "Example figures, not your store's."
+msgstr ""
+
+#: includes/class-returnos-admin.php:863
+#: includes/class-returnos-admin.php:1004
+msgid "What Pro adds"
+msgstr ""
+
+#: includes/class-returnos-admin.php:891
+msgid "Use the rules"
+msgstr ""
+
+#: includes/class-returnos-admin.php:891
+msgid "Only auto-approve requests that pass every rule below"
+msgstr ""
+
+#: includes/class-returnos-admin.php:892
+msgid "Resolutions"
+msgstr ""
+
+#: includes/class-returnos-admin.php:892
+#: includes/class-returnos-list-table.php:310
+#: includes/class-returnos-status.php:850
+#: templates/admin/request.php:49
+#: templates/admin/request.php:88
+#: templates/admin/request.php:472
+#: templates/admin/setup-done.php:18
+msgid "Refund"
+msgstr ""
+
+#: includes/class-returnos-admin.php:892
+#: includes/class-returnos-admin.php:909
+#: includes/class-returnos-admin.php:1878
+#: includes/class-returnos-health.php:141
+#: includes/class-returnos-list-table.php:311
+#: includes/class-returnos-status.php:851
+#: templates/admin/request.php:50
+#: templates/admin/setup-done.php:21
+#: templates/admin/setup.php:185
+msgid "Store credit"
+msgstr ""
+
+#: includes/class-returnos-admin.php:893
+msgid "Highest amount"
+msgstr ""
+
+#: includes/class-returnos-admin.php:894
+msgid "Customer history"
+msgstr ""
+
+#: includes/class-returnos-admin.php:900
+msgid "Bonus store credit"
+msgstr ""
+
+#: includes/class-returnos-admin.php:900
+msgid "Percent"
+msgstr ""
+
+#: includes/class-returnos-admin.php:901
+msgid "Restocking fee"
+msgstr ""
+
+#: includes/class-returnos-admin.php:901
+msgid "Fixed"
+msgstr ""
+
+#: includes/class-returnos-admin.php:902
+msgid "Return window by category"
+msgstr ""
+
+#: includes/class-returnos-admin.php:910
+#: includes/class-returnos-admin.php:1916
+msgid "Exchanges"
+msgstr ""
+
+#: includes/class-returnos-admin.php:911
+msgid "Return rate"
+msgstr ""
+
+#: includes/class-returnos-admin.php:921
+msgid "Wrong size"
+msgstr ""
+
+#: includes/class-returnos-admin.php:922
+msgid "Not as described"
+msgstr ""
+
+#: includes/class-returnos-admin.php:923
+msgid "Changed my mind"
+msgstr ""
+
+#: includes/class-returnos-admin.php:982
+msgid "Exchanges for another size, color or any product, with the price difference handled"
+msgstr ""
+
+#: includes/class-returnos-admin.php:983
+msgid "Smart auto-approve rules by reason, amount, customer history, product and category"
+msgstr ""
+
+#: includes/class-returnos-admin.php:984
+msgid "Bonus store credit, so more customers keep the money in your shop"
+msgstr ""
+
+#: includes/class-returnos-admin.php:985
+msgid "Return windows per category, final-sale products and a restocking fee"
+msgstr ""
+
+#: includes/class-returnos-admin.php:986
+msgid "A Revenue kept report and a CSV export of your returns"
+msgstr ""
+
+#: includes/class-returnos-admin.php:987
+msgid "Priority email support"
+msgstr ""
+
+#: includes/class-returnos-admin.php:991
+msgid "Boxback Pro"
+msgstr ""
+
+#: includes/class-returnos-admin.php:992
+msgid "Boxback works on its own. Pro is a separate plugin for shops that want returns to keep revenue, not only refund it."
+msgstr ""
+
+#: includes/class-returnos-admin.php:998
+msgid "One payment, a lifetime license, no subscription."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1008
+msgid "Already bought Pro? Download it from the email with your license key, then upload it under Plugins > Add New Plugin."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1026
+msgid "Go Pro"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1448
+msgid "This return has no label."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1482
+msgid "This return has no photo."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1575
+#: includes/class-returnos-admin.php:1623
+msgid "That label is too big. Upload a file up to 4 MB."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1581
+#: includes/class-returnos-admin.php:1588
+msgid "That label is not a PDF, PNG, JPEG or WebP file."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1598
+#: includes/class-returnos-admin.php:1618
+#: includes/class-returnos-admin.php:1624
+#: includes/class-returnos-admin.php:1628
+msgid "The label could not be saved. Please try again."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1681
+msgid "Return approved. The customer has been emailed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1682
+msgid "Return approved and paid out. The customer has been emailed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1683
+msgid "Refund issued."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1684
+msgid "Refund recorded. Transfer the money to the customer, then mark it paid."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1685
+msgid "Store credit issued. The customer has been emailed the code."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1686
+msgid "Replacement order created."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1687
+msgid "Replacement order created. The customer has been emailed a link to pay the difference."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1688
+msgid "The refund did not go through. Nothing was retried; the reason is shown below."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1689
+msgid "The payout did not go through. Nothing was retried; the reason is shown below."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1690
+msgid "This kind of return cannot be paid out here, so nothing was paid."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1691
+msgid "This order was refunded outside Boxback after the return was filed, so nothing was paid. Check the order first."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1692
+msgid "Outside refund acknowledged. Payouts are unblocked until the next one."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1693
+msgid "The order changed since this page was loaded, so nothing was paid. Check the new amount and try again."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1694
+#: includes/class-returnos-payout.php:146
+msgid "Enter an amount above zero. Nothing was paid."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1695
+msgid "The amount you entered is more than this return is worth, so nothing was paid. You can pay less, never more."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1696
+msgid "Another payout on this order was running, so nothing was paid. Try again in a moment."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1697
+msgid "It is not known whether the payout went through. Check the order in WooCommerce before doing anything else."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1698
+msgid "Recorded as paid out."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1699
+msgid "Recorded as not paid. You can pay this return out again."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1700
+msgid "Pick one of the two answers."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1701
+msgid "The replacement order is not paid or placed yet, so this exchange did not go through. Choose \"It never happened, try again\" to finish it."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1702
+msgid "Marked as received."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1703
+msgid "Return cancelled. The customer has been emailed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1704
+msgid "Return label saved. The customer can download it from their return."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1705
+msgid "Choose a label file to upload."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1706
+msgid "That label is too big, so nothing was changed. Upload a file up to 4 MB."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1707
+msgid "That label is not a PDF, PNG, JPEG or WebP file, so nothing was changed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1708
+msgid "The label could not be saved, so nothing was changed. Please try again."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1709
+msgid "Return declined. The customer has been emailed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1710
+msgid "Marked as paid out."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1711
+#: includes/class-returnos-payout.php:168
+#: includes/class-returnos-payout.php:503
+#: includes/class-returnos-payout.php:729
+msgid "Somebody already handled this request, so nothing was changed."
+msgstr ""
+
+#: includes/class-returnos-admin.php:1741
+msgid "Return requested (without an account)"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1741
+msgid "Return requested"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1743
+msgid "EU withdrawal received and approved"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1745
+#: includes/class-returnos-status.php:747
+#: includes/functions-returnos.php:198
+msgid "Approved"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1747
+#: templates/admin/setup-done.php:38
+msgid "Approved automatically"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1749
+msgid "Declined"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1751
+#: includes/functions-returnos.php:206
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1753
+msgid "Parcel received"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1755
+msgid "Return label added"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1758
+#, php-format
+msgid "Refund of %s issued"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1758
+#: includes/class-returnos-emails.php:529
+msgid "Refund issued"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1761
+#, php-format
+msgid "Refund of %s recorded, to be paid by hand"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1761
+msgid "Refund recorded, to be paid by hand"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1763
+msgid "Marked as paid out by hand"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1766
+#, php-format
+msgid "Store credit of %s issued"
+msgstr ""
+
+#. translators: %s: amount
+#: includes/class-returnos-admin.php:1766
+#: includes/class-returnos-emails.php:655
+msgid "Store credit issued"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1768
+msgid "Replacement order created"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1770
+msgid "Replacement order created, waiting for the customer to pay the difference"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1772
+msgid "Customer paid for the replacement"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1774
+msgid "Replacement order cancelled or failed"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1776
+msgid "An old replacement order was paid late and put on hold"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1780
+msgid "Payout failed, nothing was retried"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1782
+msgid "Payout refused: the order changed since the page was loaded"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1784
+msgid "Payout refused: the order was refunded outside Boxback"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1786
+msgid "Payout refused: the amount entered was more than the return is worth"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1788
+msgid "Payout refused: another payout on this order was running"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1790
+msgid "Outside refund acknowledged"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1792
+msgid "Payout outcome unknown, needs a check"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1795
+msgid "Checked: the payout went through"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1796
+msgid "Checked: the payout never happened"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1827
+msgid "Store"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1830
+#: includes/class-returnos-list-table.php:54
+msgid "Customer"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1862
+msgid "Return window (days)"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1863
+#: includes/class-returnos-admin.php:1977
+msgid "Eligible order statuses"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1864
+#: includes/class-returnos-admin.php:2008
+#: templates/admin/setup.php:256
+msgid "Excluded categories"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1865
+msgid "Return reasons"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1870
+#: templates/admin/setup.php:154
+#: templates/emails/plain/request-approved.php:75
+#: templates/emails/request-approved.php:90
+#: templates/myaccount/status.php:131
+msgid "Return address"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1871
+msgid "Auto-approve"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1872
+msgid "Manual payout window (business days)"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1877
+msgid "Allow photo uploads"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1883
+#: templates/admin/setup-done.php:40
+msgid "EU withdrawal button"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1884
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: includes/class-returnos-admin.php:1970
+msgid "Counted from the day the order was completed, or from the order date while it is still processing. Zero means no time limit."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2004
+msgid "No product categories yet."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2009
+msgid "Items in these categories cannot be returned."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2027
+msgid "One reason per line. Customers pick from this list."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2036
+msgid "Included in the approval email so the customer knows where to send the parcel."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2044
+msgid "Show \"Withdraw from contract here\" on every page, in order emails and on orders, as EU law requires since 19 June 2026."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2046
+msgid "Customers withdraw without a reason, a login or your approval, and get an emailed confirmation. On by default for stores based in the EU."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2054
+msgid "Approve new return requests as soon as they arrive."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2056
+msgid "Approval only: you still pay out from the request once the parcel is back. EU withdrawals and orders with subscriptions or bookings always wait for you."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2064
+msgid "Let customers choose store credit instead of a refund."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2066
+msgid "Issued as a one-use coupon for the refund amount, locked to the customer's email address."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2071
+msgid "Coupons are turned off in WooCommerce, so store credit is hidden from customers."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2073
+msgid "Turn coupons on"
+msgstr ""
+
+#: includes/class-returnos-admin.php:2085
+msgid "Let customers attach a photo (JPG, PNG or WebP, up to 5 MB)."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2086
+msgid "Remove all return requests and settings when the plugin is deleted."
+msgstr ""
+
+#: includes/class-returnos-admin.php:2126
+#: templates/admin/setup.php:261
+#: templates/admin/setup.php:262
+msgid "Filter categories"
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-auto.php:135
+#, php-format
+msgid "Return %s approved automatically."
+msgstr ""
+
+#: includes/class-returnos-credit.php:145
+msgid "Applied before tax, so it also covers the tax on these items."
+msgstr ""
+
+#. translators: 1: amount, 2: RMA code
+#: includes/class-returnos-credit.php:225
+#, php-format
+msgid "Store credit of %1$s issued for return %2$s."
+msgstr ""
+
+#: includes/class-returnos-emails.php:183
+msgid "Return request received"
+msgstr ""
+
+#: includes/class-returnos-emails.php:184
+msgid "Sent to the customer as soon as they submit a return request."
+msgstr ""
+
+#: includes/class-returnos-emails.php:225
+msgid "Your withdrawal from order {order_number} is received"
+msgstr ""
+
+#: includes/class-returnos-emails.php:238
+msgid "We have received your withdrawal"
+msgstr ""
+
+#: includes/class-returnos-emails.php:250
+msgid "Your return request {rma_code}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:259
+msgid "We have your return request"
+msgstr ""
+
+#: includes/class-returnos-emails.php:274
+msgid "Return approved"
+msgstr ""
+
+#: includes/class-returnos-emails.php:275
+msgid "Sent to the customer when a return is approved, carrying the return instructions and refund amount."
+msgstr ""
+
+#: includes/class-returnos-emails.php:294
+msgid "Your return {rma_code} is approved"
+msgstr ""
+
+#: includes/class-returnos-emails.php:303
+msgid "Your return is approved"
+msgstr ""
+
+#: includes/class-returnos-emails.php:318
+msgid "Return declined"
+msgstr ""
+
+#: includes/class-returnos-emails.php:319
+msgid "Sent to the customer when a return request is declined."
+msgstr ""
+
+#: includes/class-returnos-emails.php:338
+msgid "About your return request {rma_code}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:347
+msgid "About your return request"
+msgstr ""
+
+#: includes/class-returnos-emails.php:362
+#: includes/class-returnos-emails.php:403
+msgid "New return request"
+msgstr ""
+
+#: includes/class-returnos-emails.php:363
+msgid "Sent to the shop when a customer submits a return request."
+msgstr ""
+
+#: includes/class-returnos-emails.php:394
+msgid "[{site_title}] Return request {rma_code} for order {order_number}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:414
+msgid "Recipient(s)"
+msgstr ""
+
+#. translators: %s: default admin email address
+#: includes/class-returnos-emails.php:418
+#, php-format
+msgid "Comma-separated. Defaults to %s."
+msgstr ""
+
+#: includes/class-returnos-emails.php:452
+msgid "Return link"
+msgstr ""
+
+#: includes/class-returnos-emails.php:453
+msgid "Sent when a customer without an account asks to start a return on the Start a return page. Guests cannot return anything without it."
+msgstr ""
+
+#: includes/class-returnos-emails.php:502
+msgid "Your return link for order {order_number}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:511
+msgid "Start your return"
+msgstr ""
+
+#: includes/class-returnos-emails.php:530
+msgid "Sent to the customer when the refund for their return has been sent."
+msgstr ""
+
+#: includes/class-returnos-emails.php:565
+msgid "Your refund for return {rma_code} is on its way"
+msgstr ""
+
+#: includes/class-returnos-emails.php:574
+msgid "Your refund is on its way"
+msgstr ""
+
+#: includes/class-returnos-emails.php:591
+msgid "Manual payout pending"
+msgstr ""
+
+#: includes/class-returnos-emails.php:592
+msgid "Sent to the customer when their refund is recorded but has to be transferred by hand, because the payment method cannot refund automatically."
+msgstr ""
+
+#: includes/class-returnos-emails.php:627
+msgid "Your refund for return {rma_code}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:636
+msgid "Your refund is being arranged"
+msgstr ""
+
+#: includes/class-returnos-emails.php:656
+msgid "Sent to the customer with their store credit code when a return is paid out as store credit."
+msgstr ""
+
+#: includes/class-returnos-emails.php:694
+msgid "Your store credit for return {rma_code}"
+msgstr ""
+
+#: includes/class-returnos-emails.php:703
+msgid "Here is your store credit"
+msgstr ""
+
+#: includes/class-returnos-emails.php:720
+msgid "Return cancelled"
+msgstr ""
+
+#: includes/class-returnos-emails.php:721
+msgid "Sent to the customer when a return request is cancelled, by them or by the store."
+msgstr ""
+
+#: includes/class-returnos-emails.php:753
+msgid "Your return {rma_code} is cancelled"
+msgstr ""
+
+#: includes/class-returnos-emails.php:762
+msgid "Your return is cancelled"
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:159
+#, php-format
+msgid "Return %s requested."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:164
+#, php-format
+msgid "EU withdrawal %s received and approved."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:169
+#, php-format
+msgid "Return %s approved."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:174
+#, php-format
+msgid "Return %s declined."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:179
+#, php-format
+msgid "Return %s cancelled."
+msgstr ""
+
+#. translators: 1: amount, 2: RMA code
+#: includes/class-returnos-events.php:184
+#, php-format
+msgid "Refund of %1$s for return %2$s issued."
+msgstr ""
+
+#. translators: 1: amount, 2: RMA code
+#: includes/class-returnos-events.php:190
+#, php-format
+msgid "Refund of %1$s for return %2$s recorded. It has to be paid out by hand."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:196
+#, php-format
+msgid "Refund for return %s failed. Nothing was retried."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:201
+#, php-format
+msgid "Return %s marked as paid out by hand."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-events.php:206
+#, php-format
+msgid "The payout for return %s needs checking: it is not known whether it went through."
+msgstr ""
+
+#: includes/class-returnos-guest.php:196
+msgid "That form expired. Please send it again below."
+msgstr ""
+
+#: includes/class-returnos-guest.php:228
+msgid "Enter your order number and the email address you ordered with."
+msgstr ""
+
+#: includes/class-returnos-guest.php:233
+#: includes/class-returnos-withdrawal.php:228
+msgid "Too many attempts. Please try again in an hour."
+msgstr ""
+
+#: includes/class-returnos-guest.php:251
+msgid "If that order is yours, we have emailed a link to the address on it. It works for 24 hours."
+msgstr ""
+
+#: includes/class-returnos-guest.php:337
+msgid "Your orders and returns are on your account page."
+msgstr ""
+
+#: includes/class-returnos-guest.php:339
+msgid "Go to your returns"
+msgstr ""
+
+#: includes/class-returnos-guest.php:364
+msgid "This link has expired or is not valid. Ask for a new one below."
+msgstr ""
+
+#: includes/class-returnos-guest.php:396
+msgid "Enter your order number and the email address you ordered with, and we will email you a link to choose what to send back."
+msgstr ""
+
+#: includes/class-returnos-guest.php:398
+#: includes/class-returnos-withdrawal.php:339
+msgid "Order number"
+msgstr ""
+
+#: includes/class-returnos-guest.php:402
+#: includes/class-returnos-withdrawal.php:343
+msgid "Email address"
+msgstr ""
+
+#: includes/class-returnos-guest.php:406
+msgid "Email me a return link"
+msgstr ""
+
+#: includes/class-returnos-health.php:79
+msgid "Permalinks"
+msgstr ""
+
+#: includes/class-returnos-health.php:81
+msgid "Pretty permalinks are on, so the Returns page works."
+msgstr ""
+
+#: includes/class-returnos-health.php:82
+msgid "Permalinks are set to Plain, which stops the Returns page on My Account from loading. Set Settings → Permalinks to any other option."
+msgstr ""
+
+#: includes/class-returnos-health.php:94
+msgid "Payment gateways"
+msgstr ""
+
+#. translators: %s: comma-separated gateway names
+#: includes/class-returnos-health.php:98
+#, php-format
+msgid "These gateways can refund automatically: %s. Others fall back to a manual payout task."
+msgstr ""
+
+#: includes/class-returnos-health.php:101
+msgid "No active gateway can refund through its API, so every refund becomes a manual payout task. That is a supported flow, not an error."
+msgstr ""
+
+#: includes/class-returnos-health.php:106
+msgid "Other plugins"
+msgstr ""
+
+#. translators: %s: comma-separated plugin names
+#: includes/class-returnos-health.php:110
+#, php-format
+msgid "These plugins change how orders and prices work, so refund amounts on affected orders need checking by hand: %s."
+msgstr ""
+
+#: includes/class-returnos-health.php:113
+msgid "No plugins known to interfere with refund amounts are active."
+msgstr ""
+
+#: includes/class-returnos-health.php:118
+#: templates/admin/status.php:60
+msgid "Order storage"
+msgstr ""
+
+#: includes/class-returnos-health.php:120
+msgid "High-Performance Order Storage is on. Fully supported."
+msgstr ""
+
+#: includes/class-returnos-health.php:121
+msgid "Orders are stored in posts. Fully supported."
+msgstr ""
+
+#: includes/class-returnos-health.php:128
+msgid "Returns page"
+msgstr ""
+
+#. translators: %s: page address
+#: includes/class-returnos-health.php:132
+#, php-format
+msgid "Customers without an account start returns at %s."
+msgstr ""
+
+#: includes/class-returnos-health.php:135
+msgid "The Start a return page is missing, so customers without an account cannot start a return. Deactivate and reactivate the plugin to create it again."
+msgstr ""
+
+#: includes/class-returnos-health.php:143
+msgid "Store credit is on and WooCommerce coupons are enabled, so customers can choose it."
+msgstr ""
+
+#: includes/class-returnos-health.php:144
+msgid "Store credit is on, but coupons are turned off in WooCommerce → Settings → General, so customers are not offered it. Turn coupons on, or turn store credit off in the Settings tab."
+msgstr ""
+
+#: includes/class-returnos-health.php:151
+msgid "Withdrawal button"
+msgstr ""
+
+#: includes/class-returnos-health.php:152
+msgid "WooCommerce's own withdrawal form is on as well as this plugin's, so customers see two. Turn one off. This plugin's opens the request for you; WooCommerce's only sends an email."
+msgstr ""
+
+#: includes/class-returnos-install.php:389
+msgid "Boxback now runs entirely on your site. The connection to the old hosted service was removed."
+msgstr ""
+
+#: includes/class-returnos-install.php:427
+msgctxt "Page title"
+msgid "Start a return"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:53
+#: templates/myaccount/returns.php:26
+#: templates/myaccount/returns.php:38
+msgid "RMA"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:55
+#: includes/class-returnos-privacy.php:115
+#: templates/myaccount/returns.php:28
+#: templates/myaccount/returns.php:64
+#: templates/myaccount/status.php:138
+msgid "Items"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:56
+msgid "Wants"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:57
+#: includes/class-returnos-privacy.php:119
+#: templates/admin/request.php:768
+msgid "Reason"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:59
+msgid "Amount"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:88
+msgid "All"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:205
+msgid "No returns match this view."
+msgstr ""
+
+#: includes/class-returnos-list-table.php:207
+msgid "No return requests yet."
+msgstr ""
+
+#: includes/class-returnos-list-table.php:208
+msgid "When a customer asks to return something, it shows up here."
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "2 days"
+#: includes/class-returnos-list-table.php:267
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:273
+msgid "Deleted"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:312
+#: includes/class-returnos-status.php:852
+#: templates/admin/request.php:51
+msgid "Exchange"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:342
+msgid "Payout failed"
+msgstr ""
+
+#: includes/class-returnos-list-table.php:380
+#: templates/admin/request.php:209
+msgid "Value of the returned items"
+msgstr ""
+
+#: includes/class-returnos-payout-credit.php:36
+msgid "There is nothing left on this order to give as store credit."
+msgstr ""
+
+#: includes/class-returnos-payout-credit.php:40
+msgid "Coupons are switched off in WooCommerce, so the shopper could not use store credit. Turn coupons on, or pay this return another way."
+msgstr ""
+
+#. translators: %s: coupon code
+#: includes/class-returnos-payout-credit.php:50
+#, php-format
+msgid "A coupon called %s already exists and was not made by Boxback, so no credit was issued. Rename that coupon, then try again."
+msgstr ""
+
+#. translators: %s: RMA code
+#: includes/class-returnos-payout-credit.php:76
+#, php-format
+msgid "Store credit for return %s"
+msgstr ""
+
+#: includes/class-returnos-payout-credit.php:91
+msgid "The store-credit coupon could not be saved. Nothing was issued."
+msgstr ""
+
+#: includes/class-returnos-payout.php:153
+msgid "This request is not waiting for a payout, so nothing was paid."
+msgstr ""
+
+#: includes/class-returnos-payout.php:192
+msgid "Another payout on this order is running right now, so nothing was paid. Try again in a moment."
+msgstr ""
+
+#. translators: %s: refund ID
+#: includes/class-returnos-payout.php:213
+#, php-format
+msgid "Refund #%s was made on this order outside Boxback after this return was filed, so nothing was paid. Check the order, then acknowledge it before paying."
+msgstr ""
+
+#. translators: 1: amount the merchant saw, 2: amount now
+#: includes/class-returnos-payout.php:235
+#, php-format
+msgid "The amount changed from %1$s to %2$s since the page was loaded, so nothing was paid. Check the order and try again."
+msgstr ""
+
+#: includes/class-returnos-payout.php:317
+msgid "The payout gave no clear answer."
+msgstr ""
+
+#: includes/class-returnos-payout.php:319
+msgid "The payout gave no clear answer. Check the order before doing anything else."
+msgstr ""
+
+#. translators: 1: amount entered, 2: the most this return can pay
+#: includes/class-returnos-payout.php:452
+#, php-format
+msgid "The amount to pay, %1$s, is more than the %2$s this return is worth, so nothing was paid."
+msgstr ""
+
+#: includes/class-returnos-payout.php:649
+msgid "The payout was interrupted and no record of it was found on the order."
+msgstr ""
+
+#: includes/class-returnos-payout.php:666
+msgid "This exchange needs Boxback Pro to pay out or to be checked. Nothing was changed. Install and activate Boxback Pro, or settle it with the customer yourself."
+msgstr ""
+
+#: includes/class-returnos-payout.php:667
+msgid "This kind of return cannot be paid out here."
+msgstr ""
+
+#: includes/class-returnos-payout.php:681
+msgid "This request is not waiting for a check, so nothing was changed."
+msgstr ""
+
+#: includes/class-returnos-payout.php:732
+msgid "Unknown choice."
+msgstr ""
+
+#: includes/class-returnos-privacy.php:35
+#: includes/class-returnos-privacy.php:50
+#: includes/class-returnos-privacy.php:145
+msgid "Return requests"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:103
+msgid "RMA number"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:107
+#: templates/admin/request.php:737
+#: templates/emails/items-table.php:34
+#: templates/myaccount/returns.php:27
+#: templates/myaccount/returns.php:49
+msgid "Order"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:123
+msgid "Note"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:127
+msgid "Requested on"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:138
+#: templates/admin/request.php:780
+msgid "Photo"
+msgstr ""
+
+#: includes/class-returnos-privacy.php:194
+msgid "Return requests were anonymised. The records themselves are kept as part of the store's financial history."
+msgstr ""
+
+#: includes/class-returnos-refund.php:772
+msgid "There is nothing left to refund on this order."
+msgstr ""
+
+#. translators: %s: the error
+#: includes/class-returnos-refund.php:821
+#, php-format
+msgid "The payment gateway refunded the money, but WooCommerce then failed to record the refund: %s. Check the payment in your gateway before doing anything else."
+msgstr ""
+
+#: includes/class-returnos-rename.php:195
+msgid "Replaced by Boxback"
+msgstr ""
+
+#: includes/class-returnos-rename.php:235
+msgid "Boxback replaced Return OS, its old name, and switched the old plugin off. Your returns and settings are kept in Boxback. The old Return OS folder can stay, or you can remove the folder wp-content/plugins/return-os-for-woocommerce with your host's file manager or FTP. Removing it that way runs no uninstall code, so no data is touched."
+msgstr ""
+
+#: includes/class-returnos-rename.php:239
+msgid "Update Boxback Pro to 1.2.0 or later too."
+msgstr ""
+
+#: includes/class-returnos-rename.php:256
+msgid "Boxback is not running: the old Return OS plugin is network-activated. A network admin can deactivate Return OS under Network Admin → Plugins; your returns and settings are kept."
+msgstr ""
+
+#: includes/class-returnos-rename.php:258
+msgid "Boxback is not running: another copy of it, or the old Return OS plugin, is already loaded. Deactivate the other copy; your returns and settings are kept."
+msgstr ""
+
+#: includes/class-returnos-request.php:434
+msgid "The return request could not be saved. Please try again."
+msgstr ""
+
+#. translators: 1: RMA code, 2: product ID, 3: old stock level, 4: new stock level
+#: includes/class-returnos-restock.php:136
+#, php-format
+msgid "Return %1$s: item #%2$s stock increased from %3$s to %4$s."
+msgstr ""
+
+#: includes/class-returnos-setup.php:178
+#: includes/class-returnos-setup.php:196
+#: templates/admin/setup-done.php:62
+#: templates/admin/setup.php:71
+msgid "Set up Boxback"
+msgstr ""
+
+#. translators: 1: current step number, 2: number of steps
+#: includes/class-returnos-setup.php:247
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr ""
+
+#: includes/class-returnos-setup.php:262
+msgid "Finish setting up returns"
+msgstr ""
+
+#: includes/class-returnos-setup.php:263
+msgid "A few quick questions: your return window, where parcels go, and what customers can choose. About two minutes."
+msgstr ""
+
+#: includes/class-returnos-setup.php:268
+msgid "Start setup"
+msgstr ""
+
+#: includes/class-returnos-status.php:188
+msgid "This photo is not available."
+msgstr ""
+
+#: includes/class-returnos-status.php:189
+#: includes/class-returnos-status.php:957
+msgid "Not found"
+msgstr ""
+
+#: includes/class-returnos-status.php:316
+#: includes/class-returnos-status.php:576
+msgid "Your return has been cancelled."
+msgstr ""
+
+#: includes/class-returnos-status.php:317
+#: includes/class-returnos-status.php:577
+msgid "This return can no longer be cancelled."
+msgstr ""
+
+#: includes/class-returnos-status.php:505
+msgid "Your return"
+msgstr ""
+
+#: includes/class-returnos-status.php:609
+msgid "This link is not valid. Use the link in your latest email about the return, or contact the store."
+msgstr ""
+
+#: includes/class-returnos-status.php:740
+#: templates/admin/request.php:203
+msgid "Refunded"
+msgstr ""
+
+#: includes/class-returnos-status.php:741
+#: templates/admin/request.php:205
+msgid "Credit issued"
+msgstr ""
+
+#: includes/class-returnos-status.php:742
+msgid "Exchange placed"
+msgstr ""
+
+#: includes/class-returnos-status.php:746
+#: templates/myaccount/returns.php:31
+#: templates/myaccount/returns.php:83
+msgid "Requested"
+msgstr ""
+
+#: includes/class-returnos-status.php:748
+#: includes/functions-returnos.php:199
+msgid "Received"
+msgstr ""
+
+#: includes/class-returnos-status.php:787
+msgid "The store is reviewing your request."
+msgstr ""
+
+#: includes/class-returnos-status.php:789
+msgid "Your return is approved. Send the items back as described below."
+msgstr ""
+
+#: includes/class-returnos-status.php:791
+msgid "The store has your items and is settling your return."
+msgstr ""
+
+#: includes/class-returnos-status.php:793
+msgid "Your return is being settled right now."
+msgstr ""
+
+#: includes/class-returnos-status.php:795
+msgid "The store is checking how your return was settled and will be in touch."
+msgstr ""
+
+#. translators: %d: number of business days
+#: includes/class-returnos-status.php:799
+#, php-format
+msgid "Your refund is recorded. The store will transfer it to you within %d business days."
+msgstr ""
+
+#: includes/class-returnos-status.php:803
+msgid "Your replacement costs more than what you are sending back. Pay the difference to complete the exchange."
+msgstr ""
+
+#: includes/class-returnos-status.php:806
+msgid "Your store credit is ready to use."
+msgstr ""
+
+#. translators: %s: replacement order number
+#: includes/class-returnos-status.php:812
+#, php-format
+msgid "Your exchange is placed as order #%s."
+msgstr ""
+
+#: includes/class-returnos-status.php:813
+msgid "Your exchange is placed."
+msgstr ""
+
+#: includes/class-returnos-status.php:816
+msgid "Your refund has been issued."
+msgstr ""
+
+#: includes/class-returnos-status.php:818
+msgid "The store was not able to accept this return."
+msgstr ""
+
+#: includes/class-returnos-status.php:820
+msgid "This return was cancelled."
+msgstr ""
+
+#: includes/class-returnos-status.php:872
+msgid "Cancel this return? You can start a new one while the return window is open."
+msgstr ""
+
+#: includes/class-returnos-status.php:886
+msgid "Cancel this return"
+msgstr ""
+
+#: includes/class-returnos-status.php:956
+msgid "This label is not available."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:220
+msgid "Enter your name, your order number and the email address you ordered with."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:237
+msgid "We could not find an order with that number and email address. Check both: the email is the one your order confirmation went to."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:242
+msgid "The withdrawal period for this order has ended. If you think that is wrong, contact the store directly."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:257
+msgid "Everything on this order has already been returned or refunded. If you think that is wrong, contact the store directly."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:268
+msgid "Withdrawal"
+msgstr ""
+
+#. translators: 1: order number, 2: date and time
+#: includes/class-returnos-withdrawal.php:301
+#, php-format
+msgid "Your withdrawal from order #%1$s was received on %2$s. We have emailed a confirmation to the address on the order."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:333
+msgid "You can withdraw from an online purchase within 14 days of receiving it, without giving a reason. Tell us who you are and which order, and we will email you a confirmation."
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:335
+msgid "Your name"
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:347
+msgid "Confirm withdrawal"
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:365
+#: includes/class-returnos-withdrawal.php:404
+#: includes/class-returnos-withdrawal.php:456
+msgid "Withdraw from contract here"
+msgstr ""
+
+#: includes/class-returnos-withdrawal.php:397
+msgid "Withdraw from contract here:"
+msgstr ""
+
+#: includes/functions-returnos.php:55
+msgid "Boxback needs WooCommerce to be installed and active."
+msgstr ""
+
+#. translators: 1: minimum WooCommerce version, 2: installed WooCommerce version
+#: includes/functions-returnos.php:70
+#, php-format
+msgid "Boxback needs WooCommerce %1$s or newer. You are running %2$s."
+msgstr ""
+
+#: includes/functions-returnos.php:197
+msgid "Pending"
+msgstr ""
+
+#: includes/functions-returnos.php:200
+msgid "Paying out"
+msgstr ""
+
+#: includes/functions-returnos.php:201
+msgid "Awaiting payout"
+msgstr ""
+
+#: includes/functions-returnos.php:202
+msgid "Awaiting payment"
+msgstr ""
+
+#: includes/functions-returnos.php:204
+msgid "Completed"
+msgstr ""
+
+#: includes/functions-returnos.php:205
+msgid "Rejected"
+msgstr ""
+
+#. translators: %s: refund amount
+#: templates/admin/request.php:56
+#, php-format
+msgid "Refund %s"
+msgstr ""
+
+#. translators: %s: store credit amount
+#: templates/admin/request.php:58
+#, php-format
+msgid "Issue store credit %s"
+msgstr ""
+
+#: templates/admin/request.php:59
+msgid "Create replacement order"
+msgstr ""
+
+#: templates/admin/request.php:63
+msgid "Record the refund now"
+msgstr ""
+
+#: templates/admin/request.php:64
+msgid "Issue the store credit now"
+msgstr ""
+
+#: templates/admin/request.php:65
+msgid "Create the replacement order now"
+msgstr ""
+
+#: templates/admin/request.php:89
+#: templates/admin/request.php:468
+msgid "Issue store credit"
+msgstr ""
+
+#: templates/admin/request.php:122
+msgid "Back to all returns"
+msgstr ""
+
+#: templates/admin/request.php:130
+msgid "EU withdrawal"
+msgstr ""
+
+#. translators: %s: date and time the return was requested
+#: templates/admin/request.php:137
+#, php-format
+msgid "Filed %s"
+msgstr ""
+
+#. translators: 1: customer name, 2: order number, 3: date and time
+#: templates/admin/request.php:150
+#, php-format
+msgid "%1$s withdrew from the contract for order #%2$s on %3$s. A withdrawal inside the period cannot be declined, so it was approved on arrival; refund it once the items are back or on their way."
+msgstr ""
+
+#: templates/admin/request.php:165
+msgid "Items and amounts"
+msgstr ""
+
+#: templates/admin/request.php:170
+#: templates/emails/items-table.php:20
+msgid "Item"
+msgstr ""
+
+#: templates/admin/request.php:171
+#: templates/emails/items-table.php:21
+msgid "Quantity"
+msgstr ""
+
+#: templates/admin/request.php:172
+msgid "Goods"
+msgstr ""
+
+#: templates/admin/request.php:173
+msgid "Tax"
+msgstr ""
+
+#: templates/admin/request.php:207
+msgid "Credit value"
+msgstr ""
+
+#: templates/admin/request.php:211
+msgid "Refund total"
+msgstr ""
+
+#: templates/admin/request.php:254
+msgid "The last payout attempt failed:"
+msgstr ""
+
+#: templates/admin/request.php:257
+msgid "Nothing was retried automatically. Check the order before trying again."
+msgstr ""
+
+#: templates/admin/request.php:266
+msgid "Nothing on this request is still refundable: these items were already refunded on the order directly."
+msgstr ""
+
+#: templates/admin/request.php:294
+msgid "This exchange needs Boxback Pro to pay out. Its details stay here to read. Install and activate Boxback Pro to send the replacement, or settle it with the customer yourself."
+msgstr ""
+
+#: templates/admin/request.php:296
+msgid "This kind of return cannot be paid out on this site. Approve it, then settle it with the customer yourself."
+msgstr ""
+
+#: templates/admin/request.php:301
+msgid "The customer asked for"
+msgstr ""
+
+#. translators: %s: replacement order number, linked
+#: templates/admin/request.php:316
+#, php-format
+msgid "Replacement order: %s"
+msgstr ""
+
+#: templates/admin/request.php:330
+msgid "This order was refunded outside Boxback after the return was filed."
+msgstr ""
+
+#. translators: 1: refund ID, 2: amount, 3: date
+#: templates/admin/request.php:339
+#, php-format
+msgid "Refund #%1$s of %2$s on %3$s"
+msgstr ""
+
+#: templates/admin/request.php:352
+msgid "It may already cover these items. Every payout button is off until you have checked the order and acknowledged it."
+msgstr ""
+
+#: templates/admin/request.php:357
+msgid "I have checked the order, acknowledge"
+msgstr ""
+
+#: templates/admin/request.php:377
+msgid "Approve this return"
+msgstr ""
+
+#: templates/admin/request.php:387
+msgid "Instructions for the customer"
+msgstr ""
+
+#: templates/admin/request.php:388
+msgid "How should they pack and send the items back?"
+msgstr ""
+
+#: templates/admin/request.php:392
+msgid "Return label (optional)"
+msgstr ""
+
+#: templates/admin/request.php:394
+#: templates/admin/request.php:565
+msgid "PDF, PNG, JPEG or WebP, up to 4 MB. The customer downloads it from their return."
+msgstr ""
+
+#: templates/admin/request.php:405
+msgid "A one-use coupon is created and emailed to the customer. Leave this unticked to approve now and issue the credit once the parcel arrives."
+msgstr ""
+
+#: templates/admin/request.php:407
+msgid "The replacement order is created straight away. Usually you wait until the parcel arrives."
+msgstr ""
+
+#. translators: %s: payment gateway title
+#: templates/admin/request.php:411
+#, php-format
+msgid "The money goes back to the customer's original payment method (%s) straight away. Leave this unticked to approve now and refund once the parcel arrives."
+msgstr ""
+
+#: templates/admin/request.php:415
+msgid "The refund is recorded against the order and you transfer the money yourself. Leave this unticked to approve now and refund once the parcel arrives."
+msgstr ""
+
+#. translators: 1: shipping amount, 2: new total
+#: templates/admin/request.php:428
+#, php-format
+msgid "Include shipping (%1$s), bringing the total to %2$s"
+msgstr ""
+
+#: templates/admin/request.php:438
+msgid "Approve return"
+msgstr ""
+
+#: templates/admin/request.php:444
+msgid "Decline instead"
+msgstr ""
+
+#: templates/admin/request.php:452
+msgid "Reason for the customer"
+msgstr ""
+
+#: templates/admin/request.php:457
+msgid "Decline return"
+msgstr ""
+
+#: templates/admin/request.php:470
+msgid "Send the replacement"
+msgstr ""
+
+#. translators: %s: value of the returned items
+#: templates/admin/request.php:489
+#, php-format
+msgid "Creates the replacement order with the returned items (%s) as credit. A cheaper replacement refunds the difference; a pricier one emails the customer a link to pay it."
+msgstr ""
+
+#. translators: %s: shipping amount
+#: templates/admin/request.php:501
+#, php-format
+msgid "Include shipping (%s)"
+msgstr ""
+
+#. translators: %s: amount WooCommerce can still refund on the order
+#: templates/admin/request.php:515
+#, php-format
+msgid "WooCommerce can refund only %s more on this order, so the amount is capped at that."
+msgstr ""
+
+#: templates/admin/request.php:522
+msgid "Amount to pay"
+msgstr ""
+
+#: templates/admin/request.php:524
+msgid "This is the amount that is paid. You can lower it, never raise it."
+msgstr ""
+
+#: templates/admin/request.php:550
+msgid "Mark received"
+msgstr ""
+
+#: templates/admin/request.php:551
+msgid "The parcel is back. Optional: you can pay out without it."
+msgstr ""
+
+#: templates/admin/request.php:557
+msgid "Replace the return label"
+msgstr ""
+
+#: templates/admin/request.php:557
+msgid "Add a return label"
+msgstr ""
+
+#: templates/admin/request.php:564
+#: templates/admin/request.php:790
+msgid "Return label"
+msgstr ""
+
+#: templates/admin/request.php:568
+msgid "Upload label"
+msgstr ""
+
+#: templates/admin/request.php:576
+msgid "Pay the customer"
+msgstr ""
+
+#. translators: 1: refund amount, 2: payment gateway title
+#: templates/admin/request.php:587
+#, php-format
+msgid "%1$s is owed to the customer. %2$s cannot refund automatically, so transfer the money yourself and then mark this done."
+msgstr ""
+
+#. translators: %s: amount owed in all
+#: templates/admin/request.php:598
+#, php-format
+msgid "%s is owed to the customer, on the orders below. Their payment methods did not refund it automatically, so transfer the money yourself and then mark this done."
+msgstr ""
+
+#. translators: 1: amount, 2: order number (linked), 3: payment method
+#: templates/admin/request.php:613
+#, php-format
+msgid "%1$s for order %2$s, paid with %3$s"
+msgstr ""
+
+#: templates/admin/request.php:629
+msgid "Mark as paid"
+msgstr ""
+
+#: templates/admin/request.php:642
+msgid "Waiting for the customer to pay for the replacement. This return completes by itself once that order is paid, and goes back to Approved if it is cancelled or fails."
+msgstr ""
+
+#: templates/admin/request.php:644
+msgid "Waiting for the customer to pay for the replacement. Boxback Pro moves this return on once that order is paid or cancelled, including a payment made while it was off. Without it, check the replacement order yourself."
+msgstr ""
+
+#: templates/admin/request.php:656
+msgid "A payout for this return is in progress. If it was interrupted, this page shows what happened within 15 minutes."
+msgstr ""
+
+#: templates/admin/request.php:665
+msgid "It is not known whether the payout for this return went through. Check the order in WooCommerce before doing anything else. Nothing is retried automatically."
+msgstr ""
+
+#: templates/admin/request.php:673
+msgid "What does the order show?"
+msgstr ""
+
+#: templates/admin/request.php:680
+msgid "It went through"
+msgstr ""
+
+#: templates/admin/request.php:681
+msgid "The customer has the money, credit or replacement. Records it as paid; nothing is paid again."
+msgstr ""
+
+#: templates/admin/request.php:684
+msgid "It never happened, try again"
+msgstr ""
+
+#: templates/admin/request.php:685
+msgid "Nothing reached the customer. Puts the return back so you can pay it out again."
+msgstr ""
+
+#: templates/admin/request.php:693
+msgid "Cancel this return? The customer is emailed and the items can be requested again."
+msgstr ""
+
+#: templates/admin/request.php:697
+msgid "Cancel request"
+msgstr ""
+
+#: templates/admin/request.php:741
+msgid "Customer wants"
+msgstr ""
+
+#: templates/admin/request.php:746
+msgid "Paid with"
+msgstr ""
+
+#: templates/admin/request.php:750
+msgid "no automatic refunds, this becomes a manual payout"
+msgstr ""
+
+#: templates/admin/request.php:757
+msgid "Coupon code"
+msgstr ""
+
+#: templates/admin/request.php:774
+msgid "Customer note"
+msgstr ""
+
+#: templates/admin/request.php:792
+msgid "Download label"
+msgstr ""
+
+#: templates/admin/request.php:798
+msgid "Instructions sent"
+msgstr ""
+
+#: templates/admin/request.php:804
+msgid "Reason given"
+msgstr ""
+
+#: templates/admin/request.php:813
+msgid "Timeline"
+msgstr ""
+
+#: templates/admin/setup-done.php:21
+msgid "Store credit (needs coupons on)"
+msgstr ""
+
+#: templates/admin/setup-done.php:25
+msgid "Exchange (set up in Settings)"
+msgstr ""
+
+#: templates/admin/setup-done.php:29
+#: templates/admin/setup.php:111
+msgid "Return window"
+msgstr ""
+
+#. translators: %s: number of days
+#: templates/admin/setup-done.php:31
+#: templates/admin/setup.php:122
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/setup-done.php:32
+#: templates/admin/setup.php:120
+msgid "No limit"
+msgstr ""
+
+#: templates/admin/setup-done.php:33
+msgid "Returns go to"
+msgstr ""
+
+#: templates/admin/setup-done.php:35
+msgid "No address yet: add one in Settings"
+msgstr ""
+
+#: templates/admin/setup-done.php:36
+msgid "Customers can ask for"
+msgstr ""
+
+#: templates/admin/setup-done.php:37
+#: templates/admin/setup.php:228
+msgid "New requests"
+msgstr ""
+
+#: templates/admin/setup-done.php:39
+msgid "You review each one"
+msgstr ""
+
+#: templates/admin/setup-done.php:41
+msgid "On"
+msgstr ""
+
+#: templates/admin/setup-done.php:42
+msgid "Off"
+msgstr ""
+
+#: templates/admin/setup-done.php:81
+msgid "You’re ready for returns"
+msgstr ""
+
+#: templates/admin/setup-done.php:82
+msgid "Customers can start a return from My Account, or from the returns page without logging in. New requests show up under WooCommerce → Returns."
+msgstr ""
+
+#: templates/admin/setup-done.php:106
+msgid "Go to Returns"
+msgstr ""
+
+#: templates/admin/setup-done.php:108
+msgid "See what customers see"
+msgstr ""
+
+#: templates/admin/setup-done.php:110
+msgid "All settings"
+msgstr ""
+
+#: templates/admin/setup-done.php:115
+msgid "Exchanges and bonus store credit come with Boxback Pro, a separate add-on."
+msgstr ""
+
+#: templates/admin/setup.php:59
+msgid "Back"
+msgstr ""
+
+#: templates/admin/setup.php:62
+msgid "Finish setup"
+msgstr ""
+
+#: templates/admin/setup.php:64
+msgid "Continue"
+msgstr ""
+
+#: templates/admin/setup.php:96
+msgid "Let’s set up returns"
+msgstr ""
+
+#: templates/admin/setup.php:96
+msgid "Run the setup again"
+msgstr ""
+
+#. translators: %d: number of questions
+#: templates/admin/setup.php:99
+#, php-format
+msgid "%d quick question so customers get a clear return policy and the right emails. About two minutes, and you can change any answer later in Settings."
+msgid_plural "%d quick questions so customers get a clear return policy and the right emails. About two minutes, and you can change any answer later in Settings."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/setup.php:102
+msgid "Get started"
+msgstr ""
+
+#: templates/admin/setup.php:103
+msgid "Skip and keep the defaults"
+msgstr ""
+
+#: templates/admin/setup.php:112
+msgid "How long do customers have to return an item?"
+msgstr ""
+
+#: templates/admin/setup.php:112
+msgid "Counted from the day the order is completed, or from the order date while it is still processing."
+msgstr ""
+
+#: templates/admin/setup.php:125
+msgid "Most common"
+msgstr ""
+
+#: templates/admin/setup.php:132
+msgid "Other"
+msgstr ""
+
+#: templates/admin/setup.php:137
+msgid "Number of days"
+msgstr ""
+
+#: templates/admin/setup.php:143
+msgid "Your store is in the EU, where customers can withdraw from an online purchase within 14 days by law."
+msgstr ""
+
+#: templates/admin/setup.php:153
+msgid "Where should customers send returns?"
+msgstr ""
+
+#: templates/admin/setup.php:153
+msgid "This goes in the email a customer gets once their return is approved."
+msgstr ""
+
+#: templates/admin/setup.php:155
+msgid ""
+"Your business name\n"
+"Street and number\n"
+"City, postcode\n"
+"Country"
+msgstr ""
+
+#: templates/admin/setup.php:157
+msgid "Filled in from your store address. Change it if returns go to a warehouse or another location."
+msgstr ""
+
+#: templates/admin/setup.php:166
+msgid "What can customers ask for?"
+msgstr ""
+
+#: templates/admin/setup.php:166
+msgid "They pick one of these when they start a return."
+msgstr ""
+
+#: templates/admin/setup.php:174
+msgid "A refund"
+msgstr ""
+
+#: templates/admin/setup.php:175
+msgid "Back to the card or account they paid with, automatically where the payment method supports it."
+msgstr ""
+
+#: templates/admin/setup.php:177
+msgid "Always on"
+msgstr ""
+
+#: templates/admin/setup.php:186
+msgid "A one-use coupon for the full amount. The money stays in your store."
+msgstr ""
+
+#: templates/admin/setup.php:195
+msgid "Coupons are off in WooCommerce. Turn them on so store credit works."
+msgstr ""
+
+#: templates/admin/setup.php:207
+msgid "An exchange"
+msgstr ""
+
+#: templates/admin/setup.php:209
+msgid "Another size, color or product. Set it up in Settings when you are done here."
+msgstr ""
+
+#: templates/admin/setup.php:210
+msgid "Exchange settings"
+msgstr ""
+
+#: templates/admin/setup.php:219
+msgid "Let customers add a photo, for damaged or wrong items"
+msgstr ""
+
+#: templates/admin/setup.php:229
+msgid "What happens when a request comes in?"
+msgstr ""
+
+#: templates/admin/setup.php:229
+msgid "Either way, no money moves until you say so."
+msgstr ""
+
+#: templates/admin/setup.php:235
+msgid "I review each one"
+msgstr ""
+
+#: templates/admin/setup.php:236
+msgid "You approve or decline every request. Good while you get to know your returns."
+msgstr ""
+
+#: templates/admin/setup.php:242
+msgid "Approve automatically"
+msgstr ""
+
+#: templates/admin/setup.php:243
+msgid "Customers get the return instructions right away. You still pay out once the parcel is back."
+msgstr ""
+
+#: templates/admin/setup.php:257
+msgid "Is anything not returnable?"
+msgstr ""
+
+#: templates/admin/setup.php:257
+msgid "Pick the categories customers cannot return, such as underwear, gift cards or made-to-order items. Leave all clear if everything can come back."
+msgstr ""
+
+#: templates/admin/setup.php:283
+msgid "EU customers"
+msgstr ""
+
+#: templates/admin/setup.php:284
+msgid "Do you sell to customers in the EU?"
+msgstr ""
+
+#: templates/admin/setup.php:284
+msgid "Since 19 June 2026, EU law requires a “Withdraw from contract” button on every online store that sells there."
+msgstr ""
+
+#: templates/admin/setup.php:290
+msgid "Yes, add the button"
+msgstr ""
+
+#: templates/admin/setup.php:291
+msgid "Shown on every page, in order emails and on orders. Customers get an emailed confirmation."
+msgstr ""
+
+#: templates/admin/setup.php:297
+msgid "No, not in the EU"
+msgstr ""
+
+#: templates/admin/setup.php:298
+msgid "You can turn it on later in Settings."
+msgstr ""
+
+#: templates/admin/setup.php:303
+msgid "WooCommerce’s own withdrawal form is on, so it handles withdrawals and Boxback leaves its button off. Turn that form off in WooCommerce to use this one."
+msgstr ""
+
+#: templates/admin/status.php:22
+msgid "Environment"
+msgstr ""
+
+#: templates/admin/status.php:39
+msgid "Details"
+msgstr ""
+
+#: templates/admin/status.php:43
+msgid "Versions"
+msgstr ""
+
+#: templates/admin/status.php:61
+msgid "High-Performance Order Storage"
+msgstr ""
+
+#: templates/admin/status.php:61
+msgid "Posts table"
+msgstr ""
+
+#: templates/admin/status.php:64
+msgid "Currency and tax"
+msgstr ""
+
+#: templates/admin/status.php:70
+msgid "taxes on"
+msgstr ""
+
+#: templates/admin/status.php:70
+msgid "taxes off"
+msgstr ""
+
+#: templates/admin/status.php:71
+msgid "prices include tax"
+msgstr ""
+
+#: templates/admin/status.php:71
+msgid "prices exclude tax"
+msgstr ""
+
+#: templates/admin/status.php:77
+msgid "Coupons"
+msgstr ""
+
+#: templates/admin/status.php:78
+msgid "Enabled"
+msgstr ""
+
+#: templates/admin/status.php:78
+msgid "Disabled"
+msgstr ""
+
+#: templates/admin/status.php:81
+msgid "Store timezone"
+msgstr ""
+
+#: templates/admin/status.php:85
+msgid "Open requests"
+msgstr ""
+
+#: templates/admin/status.php:92
+#: templates/admin/status.php:94
+msgid "Copy for support"
+msgstr ""
+
+#: templates/admin/status.php:93
+msgid "Paste this into a support thread so the first reply can be a fix rather than a question."
+msgstr ""
+
+#. translators: 1: customer first name, 2: credit amount, 3: RMA code
+#: templates/emails/credit-issued.php:27
+#: templates/emails/plain/credit-issued.php:22
+#, php-format
+msgid "Hi %1$s, here is your store credit of %2$s for return %3$s."
+msgstr ""
+
+#: templates/emails/credit-issued.php:41
+#: templates/emails/plain/credit-issued.php:33
+msgid "Enter this code at checkout. It works once, with the email address this was sent to."
+msgstr ""
+
+#. translators: 1: customer first name, 2: refund amount, 3: RMA code
+#: templates/emails/manual-payout-pending.php:27
+#: templates/emails/plain/manual-payout-pending.php:22
+#, php-format
+msgid "Hi %1$s, your refund of %2$s for return %3$s is recorded."
+msgstr ""
+
+#. translators: %d: number of business days
+#: templates/emails/manual-payout-pending.php:39
+#: templates/emails/plain/manual-payout-pending.php:32
+#, php-format
+msgid "The way you paid cannot be refunded automatically, so the store will transfer the money to you by hand within %d business days."
+msgstr ""
+
+#. translators: 1: customer name, 2: order number
+#: templates/emails/new-request.php:24
+#: templates/emails/plain/new-request.php:19
+#, php-format
+msgid "%1$s wants to return items from order %2$s."
+msgstr ""
+
+#: templates/emails/new-request.php:42
+#: templates/emails/plain/new-request.php:33
+#: templates/emails/plain/request-received.php:63
+#: templates/emails/request-received.php:88
+msgid "Reason:"
+msgstr ""
+
+#: templates/emails/new-request.php:46
+#: templates/emails/plain/new-request.php:37
+msgid "Customer note:"
+msgstr ""
+
+#: templates/emails/new-request.php:51
+msgid "Review this request →"
+msgstr ""
+
+#: templates/emails/plain/credit-issued.php:41
+#: templates/emails/plain/manual-payout-pending.php:44
+#: templates/emails/plain/refund-issued.php:40
+#: templates/emails/plain/request-approved.php:46
+#: templates/emails/plain/request-cancelled.php:43
+#: templates/emails/plain/request-received.php:53
+#: templates/emails/plain/request-rejected.php:37
+msgid "Order:"
+msgstr ""
+
+#: templates/emails/plain/credit-issued.php:44
+#: templates/emails/plain/manual-payout-pending.php:47
+#: templates/emails/plain/refund-issued.php:43
+#: templates/emails/plain/request-approved.php:80
+#: templates/emails/plain/request-cancelled.php:46
+#: templates/emails/plain/request-received.php:70
+#: templates/emails/plain/request-rejected.php:42
+#: templates/emails/plain/return-link.php:30
+msgid "Track your return:"
+msgstr ""
+
+#: templates/emails/plain/new-request.php:30
+msgid "RMA:"
+msgstr ""
+
+#: templates/emails/plain/new-request.php:40
+msgid "Review this request:"
+msgstr ""
+
+#. translators: 1: customer first name, 2: refund amount, 3: RMA code
+#: templates/emails/plain/refund-issued.php:22
+#: templates/emails/refund-issued.php:27
+#, php-format
+msgid "Hi %1$s, we have sent your refund of %2$s for return %3$s."
+msgstr ""
+
+#: templates/emails/plain/refund-issued.php:31
+#: templates/emails/refund-issued.php:36
+msgid "It goes back to the payment method you used, and can take a few business days to show on your statement."
+msgstr ""
+
+#. translators: 1: customer first name, 2: RMA code
+#: templates/emails/plain/request-approved.php:25
+#: templates/emails/request-approved.php:31
+#, php-format
+msgid "Good news %1$s — your return %2$s has been approved."
+msgstr ""
+
+#: templates/emails/plain/request-approved.php:49
+#: templates/emails/request-approved.php:60
+#: templates/myaccount/status.php:173
+msgid "Refund amount:"
+msgstr ""
+
+#. translators: %d: number of business days
+#: templates/emails/plain/request-approved.php:56
+#: templates/emails/request-approved.php:70
+#, php-format
+msgid "Because this order was not paid by card, the store will transfer your refund manually within %d business days."
+msgstr ""
+
+#: templates/emails/plain/request-approved.php:63
+#: templates/emails/request-approved.php:78
+#: templates/myaccount/status.php:114
+msgid "How to send it back"
+msgstr ""
+
+#: templates/emails/plain/request-approved.php:67
+msgid "Download your return label:"
+msgstr ""
+
+#. translators: 1: customer first name, 2: RMA code
+#: templates/emails/plain/request-cancelled.php:22
+#: templates/emails/request-cancelled.php:27
+#, php-format
+msgid "Hi %1$s, as you asked, your return %2$s is cancelled."
+msgstr ""
+
+#. translators: 1: customer first name, 2: RMA code
+#: templates/emails/plain/request-cancelled.php:29
+#: templates/emails/request-cancelled.php:34
+#, php-format
+msgid "Hi %1$s, your return %2$s has been cancelled."
+msgstr ""
+
+#: templates/emails/plain/request-cancelled.php:35
+#: templates/emails/request-cancelled.php:42
+msgid "Nothing needs to be sent back. If this is not what you expected, reply to this email."
+msgstr ""
+
+#. translators: 1: customer first name, 2: order number
+#: templates/emails/plain/request-received.php:25
+#: templates/emails/request-received.php:33
+#, php-format
+msgid "Hi %1$s, we have received your withdrawal from the contract for order #%2$s. This email is your confirmation."
+msgstr ""
+
+#: templates/emails/plain/request-received.php:30
+#: templates/emails/request-received.php:40
+msgid "Your statement:"
+msgstr ""
+
+#. translators: 1: customer name, 2: order number
+#: templates/emails/plain/request-received.php:33
+#: templates/emails/request-received.php:44
+#, php-format
+msgid "%1$s withdraws from the contract for order #%2$s."
+msgstr ""
+
+#: templates/emails/plain/request-received.php:37
+#: templates/emails/request-received.php:51
+msgid "Received:"
+msgstr ""
+
+#. translators: 1: customer first name, 2: RMA code
+#: templates/emails/plain/request-received.php:41
+#: templates/emails/request-received.php:59
+#, php-format
+msgid "Hi %1$s, we have your return request %2$s and the store is reviewing it now."
+msgstr ""
+
+#: templates/emails/plain/request-received.php:57
+#: templates/emails/request-received.php:80
+msgid "Send the items to:"
+msgstr ""
+
+#: templates/emails/plain/request-received.php:60
+#: templates/emails/request-received.php:84
+msgid "Please send the items back. Your refund follows within 14 days; the store may wait until the items arrive or you show they are on their way."
+msgstr ""
+
+#: templates/emails/plain/request-received.php:66
+#: templates/emails/request-received.php:93
+msgid "We will email you again as soon as the store has made a decision."
+msgstr ""
+
+#. translators: 1: customer first name, 2: RMA code
+#: templates/emails/plain/request-rejected.php:22
+#: templates/emails/request-rejected.php:27
+#, php-format
+msgid "Hi %1$s, the store was not able to accept your return request %2$s."
+msgstr ""
+
+#: templates/emails/plain/request-rejected.php:39
+#: templates/emails/request-rejected.php:48
+msgid "If you think this is a mistake, reply to this email and the store will take another look."
+msgstr ""
+
+#. translators: 1: customer first name, 2: order number
+#: templates/emails/plain/return-link.php:20
+#: templates/emails/return-link.php:25
+#, php-format
+msgid "Hi %1$s, here is your link to return items from order #%2$s."
+msgstr ""
+
+#: templates/emails/plain/return-link.php:27
+#: templates/emails/return-link.php:34
+msgid "The link works for 24 hours. If you did not ask for it, you can ignore this email."
+msgstr ""
+
+#: templates/emails/request-approved.php:82
+#: templates/myaccount/status.php:121
+msgid "Download your return label"
+msgstr ""
+
+#: templates/emails/return-link.php:32
+msgid "Choose what to return"
+msgstr ""
+
+#: templates/emails/status-link.php:17
+msgid "Track your return"
+msgstr ""
+
+#. translators: %s: order number
+#: templates/myaccount/form-request-return.php:48
+#, php-format
+msgid "Return items from order #%s"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:77
+msgid "Pick items"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:108
+msgid "Quantity to return"
+msgstr ""
+
+#. translators: %s: product name
+#: templates/myaccount/form-request-return.php:113
+#, php-format
+msgid "Quantity of %s to return"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:118
+msgid "Decrease quantity"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:118
+msgid "Increase quantity"
+msgstr ""
+
+#. translators: %d: quantity available to return
+#: templates/myaccount/form-request-return.php:130
+#, php-format
+msgid "of %d"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:157
+msgid "Why are you returning these?"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:163
+msgid "Choose a reason"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:172
+msgid "Anything the store should know? (optional)"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:178
+msgid "Add a photo (optional)"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:183
+msgid "Drop a photo here, or click to choose one"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:187
+msgid "JPG, PNG or WebP, up to 5 MB. Helpful if something arrived damaged."
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:196
+msgid "What would you like?"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:250
+msgid "Send return request"
+msgstr ""
+
+#: templates/myaccount/form-request-return.php:253
+msgid "Cancel"
+msgstr ""
+
+#: templates/myaccount/returns.php:20
+msgid "Your returns"
+msgstr ""
+
+#: templates/myaccount/returns.php:29
+#: templates/myaccount/returns.php:75
+msgid "Resolution"
+msgstr ""
+
+#: templates/myaccount/returns.php:32
+#: templates/myaccount/returns.php:86
+msgid "Actions"
+msgstr ""
+
+#: templates/myaccount/returns.php:88
+msgid "View"
+msgstr ""
+
+#: templates/myaccount/returns.php:103
+msgid "Start a return"
+msgstr ""
+
+#: templates/myaccount/returns.php:107
+msgid "None of your orders can be returned at the moment."
+msgstr ""
+
+#. translators: 1: order number, 2: order date
+#: templates/myaccount/returns.php:119
+#, php-format
+msgid "Order #%1$s — %2$s"
+msgstr ""
+
+#. translators: %d: days remaining in the return window
+#: templates/myaccount/returns.php:131
+#, php-format
+msgid "%d day left to return"
+msgid_plural "%d days left to return"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: RMA code
+#: templates/myaccount/status.php:43
+#, php-format
+msgid "Return %s"
+msgstr ""
+
+#. translators: 1: order number, 2: what the shopper asked for (Refund, Store credit, Exchange)
+#: templates/myaccount/status.php:57
+#, php-format
+msgid "Order #%1$s · %2$s"
+msgstr ""
+
+#: templates/myaccount/status.php:72
+msgid "Return progress"
+msgstr ""
+
+#: templates/myaccount/status.php:84
+msgid "Why"
+msgstr ""
+
+#: templates/myaccount/status.php:91
+msgid "Pay and complete your exchange"
+msgstr ""
+
+#: templates/myaccount/status.php:97
+msgid "Your store credit"
+msgstr ""
+
+#: templates/myaccount/status.php:106
+msgid "Copied"
+msgstr ""
+
+#: templates/myaccount/status.php:106
+msgid "Copy"
+msgstr ""
+
+#: templates/myaccount/status.php:108
+msgid "Enter this code at checkout. It works once, with the email address on your order."
+msgstr ""
+
+#: templates/myaccount/status.php:149
+msgid "In exchange for"
+msgstr ""
+
+#: templates/myaccount/status.php:180
+msgid "Replacement order:"
+msgstr ""
+
+#: templates/myaccount/status.php:191
+msgid "All your returns"
+msgstr ""

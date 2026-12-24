@@ -1,0 +1,1569 @@
+/**
+ * Boxback — the shopper's side: My Account returns, the request form, the
+ * status page, and the public "Start a return" page.
+ *
+ * Needs tokens.css (handle returnos-tokens) for the --ros-* variables and the
+ * status pills. Every rule sits under .returnos-ui, the class on each of our
+ * root elements, so nothing reaches the theme. The theme's own font and its
+ * .button styles stay: this adds cards, spacing, pills and our own controls.
+ *
+ * Direction: logical properties only (margin-inline-*, inset-inline-*,
+ * border-inline-*, text-align: start/end). Hebrew and Arabic stores mirror on
+ * their own.
+ */
+
+/* ==========================================================================
+   Shared: cards, muted text, fields.
+   ========================================================================== */
+
+.returnos-ui {
+	line-height: var(--ros-leading, 1.55);
+}
+
+.returnos-ui bdi {
+	unicode-bidi: isolate;
+}
+
+.returnos-ui .returnos-muted {
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-heading {
+	margin-block: 0 var(--ros-space-3);
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-heading + .returnos-returns,
+.returnos-ui .returnos-heading + .returnos-orders {
+	margin-block-start: 0;
+}
+
+/* The forms on the public page: one card each. */
+.returnos-ui .returnos-link-form,
+.returnos-ui .returnos-withdraw-form {
+	box-sizing: border-box;
+	margin-block: 0 var(--ros-space-5);
+	padding: var(--ros-space-6);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	box-shadow: var(--ros-shadow);
+}
+
+.returnos-ui .returnos-link-form > p:first-child,
+.returnos-ui .returnos-withdraw-form > p:first-child {
+	margin-block: 0 var(--ros-space-5);
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-link-form > p:last-child,
+.returnos-ui .returnos-withdraw-form > p:last-child {
+	margin-block-end: 0;
+}
+
+/* Field rows in our forms. */
+.returnos-ui :is(.returnos-request-form, .returnos-link-form, .returnos-withdraw-form, .returnos-exchange-search) .form-row {
+	margin-block: 0 var(--ros-space-4);
+	margin-inline: 0;
+	padding: 0;
+}
+
+.returnos-ui :is(.returnos-request-form, .returnos-link-form, .returnos-withdraw-form, .returnos-exchange-search) .form-row > label {
+	display: block;
+	margin-block: 0 6px;
+	font-weight: var(--ros-weight-bold);
+	line-height: 1.4;
+}
+
+.returnos-ui :is(.returnos-request-form, .returnos-link-form, .returnos-withdraw-form, .returnos-exchange-search) .form-row :is(.input-text, select, textarea) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 100%;
+	margin: 0;
+	padding-block: 10px;
+	padding-inline: 12px;
+	border: 1px solid var(--ros-line-strong);
+	border-radius: var(--ros-radius);
+	background-color: var(--ros-surface);
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color var(--ros-dur) var(--ros-ease), box-shadow var(--ros-dur) var(--ros-ease);
+}
+
+/* Typed codes, emails and numbers keep their own direction in an RTL form. */
+.returnos-ui :is(.returnos-request-form, .returnos-link-form, .returnos-withdraw-form, .returnos-exchange-search) .form-row :is(input[type="text"], input[type="email"], input[type="search"], textarea) {
+	unicode-bidi: plaintext;
+}
+
+.returnos-ui :is(.returnos-request-form, .returnos-link-form, .returnos-withdraw-form, .returnos-exchange-search) .form-row :is(.input-text, select, textarea):focus {
+	border-color: var(--ros-accent);
+	outline: 2px solid transparent;
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .description {
+	display: block;
+	margin-block: 6px 0;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-withdraw-link--page {
+	margin-block: var(--ros-space-4) 0;
+	font-size: var(--ros-text-sm);
+}
+
+
+/* ==========================================================================
+   My Account: the returns list and the orders that can still be returned.
+   ========================================================================== */
+
+/* My Account list. Many themes give the account content a narrow column even
+   on a wide screen, where WooCommerce's small-screen table styles (keyed to the
+   window) never apply. So the layout follows the width of the list's own box,
+   in three steps:
+
+   - Wide (over 66em, about 1050px at 16px type): a table, one bordered row
+     per return. Seven columns and two buttons need that much room.
+   - Medium (Twenty Twenty-Five's account column, tablets): one card per
+     return, its fields in a grid, each labelled from its data-title, the
+     buttons on their own line at the card's end.
+   - Narrow (30em and less, phones): one card per return, one field per line,
+     label at the start and value at the end.
+
+   The steps are in em, so a theme with larger type switches to cards sooner.
+
+   Codes, order numbers, dates and buttons never break inside a word.
+   Logical properties only, so RTL mirrors. */
+.returnos-returns {
+	container-type: inline-size;
+	container-name: returnos-returns;
+	max-inline-size: 100%;
+	margin-block: 0 var(--ros-space-8);
+}
+
+.returnos-ui .returnos-returns table.returnos-table {
+	inline-size: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0 var(--ros-space-2);
+	border-radius: 0;
+	background: none;
+}
+
+.returnos-ui .returnos-returns .returnos-table th {
+	padding-block: 0 2px;
+	padding-inline: var(--ros-space-4);
+	border: 0;
+	background: none;
+	color: var(--ros-ink-3);
+	font-size: var(--ros-text-xs);
+	font-weight: var(--ros-weight-bold);
+	text-align: start;
+}
+
+.returnos-ui .returnos-returns .returnos-table td {
+	padding-block: 14px;
+	padding-inline: var(--ros-space-4);
+	border: 0;
+	border-block: 1px solid var(--ros-line);
+	background: var(--ros-surface);
+	vertical-align: middle;
+	text-align: start;
+	overflow-wrap: break-word;
+}
+
+.returnos-ui .returnos-returns .returnos-table td:first-child {
+	border-inline-start: 1px solid var(--ros-line);
+	border-start-start-radius: var(--ros-radius-lg);
+	border-end-start-radius: var(--ros-radius-lg);
+}
+
+.returnos-ui .returnos-returns .returnos-table td:last-child {
+	border-inline-end: 1px solid var(--ros-line);
+	border-start-end-radius: var(--ros-radius-lg);
+	border-end-end-radius: var(--ros-radius-lg);
+}
+
+/* RMA-123-1, #123, a status pill, a date and each button stay whole. These
+   are short; the items, the labels and the pair of buttons still wrap. */
+.returnos-ui .returnos-returns .returnos-table td:is(.returnos-table__rma, .returnos-table__order, .returnos-table__status, .returnos-table__date),
+.returnos-ui .returnos-table__actions .button {
+	white-space: nowrap;
+}
+
+.returnos-ui .returnos-table__rma a {
+	font-weight: var(--ros-weight-bold);
+	text-decoration: none;
+}
+
+.returnos-ui .returnos-table__items,
+.returnos-ui .returnos-table__date {
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-returns .returnos-table td.returnos-table__items {
+	min-inline-size: 8em;
+}
+
+/* The View button and the Cancel form side by side at the row's end. */
+.returnos-ui .returnos-returns .returnos-table td.returnos-table__actions {
+	text-align: end;
+}
+
+/* Inline-block, so a button's padding takes room: when the pair wraps, the
+   second sits below the first, a little apart, instead of over it. */
+.returnos-ui .returnos-table__actions .button {
+	display: inline-block;
+	margin-block: 2px;
+	margin-inline: 0;
+	vertical-align: middle;
+}
+
+.returnos-ui .returnos-table__actions .returnos-cancel-form {
+	display: inline-block;
+	vertical-align: middle;
+	margin-block: 2px;
+	margin-inline: var(--ros-space-2) 0;
+}
+
+/* Medium and narrow: a card per return. */
+@container returnos-returns (max-width: 66em) {
+
+	.returnos-ui .returnos-returns .returnos-table thead {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.returnos-ui .returnos-returns table.returnos-table,
+	.returnos-ui .returnos-returns .returnos-table tbody {
+		display: block;
+		inline-size: 100%;
+	}
+
+	.returnos-ui .returnos-returns .returnos-table tr {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+		gap: var(--ros-space-4);
+		box-sizing: border-box;
+		inline-size: 100%;
+		margin-block: 0 var(--ros-space-3);
+		padding: var(--ros-space-4);
+		border: 1px solid var(--ros-line);
+		border-radius: var(--ros-radius-lg);
+		background: var(--ros-surface);
+	}
+
+	/* tr:nth-child(n) outranks WooCommerce's striping of every other row.
+	   text-align needs !important to undo the !important in WooCommerce's
+	   own small-screen table styles. */
+	.returnos-ui .returnos-returns .returnos-table tr:nth-child(n) td {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+		box-sizing: border-box;
+		min-inline-size: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		text-align: start !important;
+	}
+
+	.returnos-ui .returnos-returns .returnos-table td[data-title]::before {
+		content: attr(data-title);
+		float: none;
+		color: var(--ros-ink-3);
+		font-size: var(--ros-text-xs);
+		font-weight: var(--ros-weight-bold);
+	}
+
+	.returnos-ui .returnos-returns .returnos-table td.returnos-table__items {
+		grid-column: span 2;
+	}
+
+	.returnos-ui .returnos-returns .returnos-table tr:nth-child(n) td.returnos-table__actions {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: var(--ros-space-2);
+		padding-block-start: var(--ros-space-4);
+		border-block-start: 1px solid var(--ros-line);
+	}
+
+	.returnos-ui .returnos-returns .returnos-table td.returnos-table__actions::before {
+		display: none;
+	}
+
+	.returnos-ui .returnos-table__actions .returnos-cancel-form {
+		margin-inline-start: 0;
+	}
+}
+
+/* Narrow: one field per line, label at the start, value at the end. */
+@container returnos-returns (max-width: 30em) {
+
+	.returnos-ui .returnos-returns .returnos-table tr {
+		display: block;
+		padding-block: 2px;
+		padding-inline: var(--ros-space-4);
+	}
+
+	.returnos-ui .returnos-returns .returnos-table tr:nth-child(n) td {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.25em 1em;
+		padding-block: 10px;
+		border-block-end: 1px solid var(--ros-line);
+		text-align: end !important;
+	}
+
+	.returnos-ui .returnos-returns .returnos-table td[data-title]::before {
+		color: var(--ros-ink-2);
+		font-size: inherit;
+		font-weight: var(--ros-weight);
+		text-align: start;
+	}
+
+	.returnos-ui .returnos-returns .returnos-table tr:nth-child(n) td.returnos-table__actions {
+		padding-block: var(--ros-space-3) 10px;
+		border-block: 0;
+	}
+}
+
+.returnos-ui .returnos-cancel-form {
+	margin: 0;
+}
+
+/* Cancel this return: the theme's button shape and size (wp-element-button,
+   .button), drawn as a secondary, destructive action: white with a red
+   outline and red text. The outline is an inset shadow, so it is the same
+   size as the theme's filled buttons beside it. Red on white is 6.6:1. */
+.returnos-ui .returnos-cancel-form button.returnos-cancel-form__button {
+	border-color: transparent;
+	background: var(--ros-surface);
+	box-shadow: inset 0 0 0 1px currentColor;
+	color: var(--ros-danger);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.returnos-ui .returnos-cancel-form button.returnos-cancel-form__button:hover {
+	background: var(--ros-danger-bg);
+	color: var(--ros-danger-fg);
+}
+
+.returnos-ui .returnos-cancel-form button.returnos-cancel-form__button:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: inset 0 0 0 1px currentColor, var(--ros-focus);
+}
+
+/* The orders that can still be returned: one card each. */
+.returnos-ui .returnos-orders {
+	display: grid;
+	gap: 10px;
+	margin-block: 0 var(--ros-space-6);
+	margin-inline: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.returnos-ui .returnos-orders__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ros-space-3) var(--ros-space-4);
+	margin: 0;
+	padding-block: 14px;
+	padding-inline: var(--ros-space-4);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	box-shadow: var(--ros-shadow);
+}
+
+.returnos-ui .returnos-orders__order {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.returnos-ui .returnos-orders__title {
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-orders__days {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-orders__days--soon {
+	color: var(--ros-warning-fg);
+}
+
+.returnos-ui .returnos-orders__action {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ros-space-2);
+	margin: 0;
+}
+
+
+/* ==========================================================================
+   Request form: numbered steps, item cards, option cards, photo drop zone.
+   ========================================================================== */
+
+.returnos-request {
+	container-type: inline-size;
+	container-name: returnos-request;
+}
+
+.returnos-ui .returnos-request__title {
+	margin-block: 0 var(--ros-space-5);
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-step {
+	min-inline-size: 0;
+	margin-block: 0 var(--ros-space-8);
+	margin-inline: 0;
+	padding: 0;
+	border: 0;
+}
+
+.returnos-ui .returnos-step__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	float: none;
+	inline-size: 100%;
+	margin-block: 0 14px;
+	margin-inline: 0;
+	padding: 0;
+	font-size: 1.1em;
+	font-weight: var(--ros-weight-bold);
+	line-height: 1.3;
+}
+
+.returnos-ui .returnos-step__num {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	inline-size: 26px;
+	block-size: 26px;
+	border-radius: 50%;
+	background: var(--ros-primary);
+	color: var(--ros-on-primary);
+	font-size: var(--ros-text-sm);
+	font-weight: var(--ros-weight-bold);
+	line-height: 1;
+}
+
+/* Step 1: the items, one selectable card each. */
+.returnos-ui .returnos-items {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.returnos-ui .returnos-item {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr) auto;
+	grid-template-areas: "media body qty";
+	align-items: center;
+	gap: var(--ros-space-3) var(--ros-space-4);
+	margin: 0;
+	padding: 14px;
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	transition: border-color var(--ros-dur) var(--ros-ease), box-shadow var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-item--swap {
+	grid-template-areas:
+		"media body qty"
+		"swap swap swap";
+}
+
+.returnos-ui .returnos-item:hover {
+	border-color: var(--ros-line-strong);
+}
+
+/* Chosen: more than 0 to send back. front.js sets .is-selected for browsers
+   without :has(). Two rules, so one unknown selector cannot drop the other. */
+.returnos-ui .returnos-item.is-selected {
+	border-color: var(--ros-primary);
+	box-shadow: inset 0 0 0 1px var(--ros-primary);
+}
+
+.returnos-ui .returnos-item:has(.returnos-item__qty option:checked:not([value="0"])) {
+	border-color: var(--ros-primary);
+	box-shadow: inset 0 0 0 1px var(--ros-primary);
+}
+
+.returnos-ui .returnos-item__media {
+	grid-area: media;
+	overflow: hidden;
+	inline-size: 64px;
+	block-size: 64px;
+	border-radius: var(--ros-radius);
+	background: var(--ros-surface-2);
+}
+
+.returnos-ui .returnos-item__media img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+.returnos-ui .returnos-item__body {
+	grid-area: body;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.returnos-ui .returnos-item__name {
+	font-weight: var(--ros-weight-bold);
+	overflow-wrap: anywhere;
+}
+
+.returnos-ui .returnos-item__meta,
+.returnos-ui .returnos-item__price {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-item__qty {
+	grid-area: qty;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+}
+
+.returnos-ui .returnos-item__qty-label,
+.returnos-ui .returnos-item__of {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-xs);
+}
+
+.returnos-ui .returnos-item__swap {
+	grid-area: swap;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ros-space-2) var(--ros-space-3);
+	padding-block-start: var(--ros-space-3);
+	border-block-start: 1px solid var(--ros-line);
+}
+
+.returnos-ui .returnos-item__swap label {
+	margin: 0;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+	font-weight: var(--ros-weight);
+}
+
+.returnos-ui .returnos-item__swap select {
+	flex: 1 1 14em;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	padding-block: 8px;
+	padding-inline: 10px;
+	border: 1px solid var(--ros-line-strong);
+	border-radius: var(--ros-radius);
+	background-color: var(--ros-surface);
+	color: inherit;
+	font: inherit;
+}
+
+.returnos-ui .returnos-exchange-none {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+/* With script, the swap row shows only once "an exchange" is picked. */
+.returnos-ui .returnos-request-form.returnos-js:not(.is-exchange) .returnos-item__swap {
+	display: none;
+}
+
+.returnos-ui .returnos-request-form.returnos-js:not(.is-exchange) .returnos-item--swap {
+	grid-template-areas: "media body qty";
+}
+
+/* The quantity stepper. Without script it is the plain select. */
+.returnos-ui .returnos-stepper {
+	display: inline-flex;
+	align-items: center;
+}
+
+.returnos-ui .returnos-stepper.is-enhanced {
+	overflow: hidden;
+	border: 1px solid var(--ros-line-strong);
+	border-radius: var(--ros-radius-pill);
+	background: var(--ros-surface);
+}
+
+.returnos-ui .returnos-stepper.is-enhanced:focus-within {
+	border-color: var(--ros-accent);
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .returnos-stepper.is-enhanced select {
+	-webkit-appearance: none;
+	appearance: none;
+	min-inline-size: 2.6em;
+	block-size: 34px;
+	margin: 0;
+	padding-block: 0;
+	padding-inline: 4px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-weight: var(--ros-weight-bold);
+	text-align: center;
+	text-align-last: center;
+	cursor: pointer;
+}
+
+.returnos-ui .returnos-stepper.is-enhanced select:focus {
+	outline: 2px solid transparent;
+}
+
+.returnos-ui .returnos-stepper__btn {
+	-webkit-appearance: none;
+	appearance: none;
+	display: grid;
+	place-items: center;
+	inline-size: 34px;
+	block-size: 34px;
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--ros-ink);
+	font: inherit;
+	font-size: 18px;
+	font-weight: var(--ros-weight);
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	cursor: pointer;
+	transition: background-color var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-stepper__btn:hover:not(:disabled) {
+	background: var(--ros-surface-2);
+	color: var(--ros-ink);
+}
+
+.returnos-ui .returnos-stepper__btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+@container returnos-request (max-width: 520px) {
+
+	.returnos-ui .returnos-item,
+	.returnos-ui .returnos-request-form.returnos-js:not(.is-exchange) .returnos-item--swap {
+		grid-template-columns: 56px minmax(0, 1fr);
+		grid-template-areas:
+			"media body"
+			"qty qty";
+	}
+
+	.returnos-ui .returnos-item--swap {
+		grid-template-columns: 56px minmax(0, 1fr);
+		grid-template-areas:
+			"media body"
+			"qty qty"
+			"swap swap";
+	}
+
+	.returnos-ui .returnos-item__media {
+		inline-size: 56px;
+		block-size: 56px;
+	}
+
+	.returnos-ui .returnos-item__qty {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		padding-block-start: var(--ros-space-3);
+		border-block-start: 1px solid var(--ros-line);
+	}
+}
+
+/* The catalog search, above the form: a search row and what it found. */
+.returnos-ui .returnos-exchange-search {
+	margin-block: 0 var(--ros-space-6);
+	padding: var(--ros-space-4);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface-2);
+}
+
+.returnos-ui .returnos-exchange-search .form-row {
+	margin: 0;
+}
+
+.returnos-ui .returnos-exchange-search__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ros-space-2);
+}
+
+.returnos-ui .returnos-exchange-search__field {
+	position: relative;
+	flex: 1 1 14em;
+	min-inline-size: 0;
+}
+
+.returnos-ui .returnos-exchange-search__field svg {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 12px;
+	translate: 0 -50%;
+	color: var(--ros-ink-3);
+	pointer-events: none;
+}
+
+.returnos-ui .returnos-exchange-search .form-row .returnos-exchange-search__field input[type="search"] {
+	padding-inline-start: 38px;
+}
+
+.returnos-ui .returnos-exchange-search__row .button {
+	margin: 0;
+}
+
+.returnos-ui .returnos-exchange-search__none {
+	margin-block: var(--ros-space-3) 0;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-found {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
+	gap: 10px;
+	margin-block: 14px 0;
+	margin-inline: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.returnos-ui .returnos-found__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 10px;
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius);
+	background: var(--ros-surface);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-found__item img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 1;
+	margin-block: 0 4px;
+	margin-inline: 0;
+	object-fit: cover;
+	border-radius: var(--ros-radius-sm);
+}
+
+.returnos-ui .returnos-found__name {
+	font-weight: var(--ros-weight-bold);
+	overflow-wrap: anywhere;
+}
+
+.returnos-ui .returnos-found__price {
+	color: var(--ros-ink-2);
+}
+
+/* Step 3: what the shopper wants back, as large option cards. The radio
+   stays visible in a corner, so the choice shows even without :has(). */
+.returnos-ui .returnos-options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+	gap: 10px;
+}
+
+.returnos-ui .returnos-resolution__choice {
+	margin: 0;
+}
+
+.returnos-ui .returnos-option__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--ros-space-3);
+	box-sizing: border-box;
+	block-size: 100%;
+	margin: 0;
+	padding: var(--ros-space-4);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	font-weight: var(--ros-weight);
+	cursor: pointer;
+	transition: border-color var(--ros-dur) var(--ros-ease), box-shadow var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-option__card:hover {
+	border-color: var(--ros-line-strong);
+}
+
+.returnos-ui .returnos-option__card:has(.returnos-option__input:checked) {
+	border-color: var(--ros-primary);
+	box-shadow: inset 0 0 0 1px var(--ros-primary);
+}
+
+.returnos-ui .returnos-option__card:has(.returnos-option__input:focus-visible) {
+	box-shadow: inset 0 0 0 1px var(--ros-primary), var(--ros-focus);
+}
+
+.returnos-ui .returnos-option__input {
+	position: absolute;
+	inset-block-start: 14px;
+	inset-inline-end: 14px;
+	inline-size: 18px;
+	block-size: 18px;
+	margin: 0;
+	accent-color: var(--ros-primary);
+}
+
+.returnos-ui .returnos-option__icon {
+	display: grid;
+	place-items: center;
+	inline-size: 40px;
+	block-size: 40px;
+	border-radius: 10px;
+	background: var(--ros-surface-2);
+	color: var(--ros-ink);
+	transition: background-color var(--ros-dur) var(--ros-ease), color var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-option__input:checked ~ .returnos-option__icon {
+	background: var(--ros-primary);
+	color: var(--ros-on-primary);
+}
+
+.returnos-ui .returnos-option__label {
+	padding-inline-end: var(--ros-space-6);
+	font-weight: var(--ros-weight-bold);
+	line-height: 1.35;
+}
+
+.returnos-ui .returnos-resolution .description {
+	margin-block-start: var(--ros-space-3);
+}
+
+/* The photo: a drop zone around the file input. With script the input covers
+   the zone, invisible, so a click or a dropped file lands on it. */
+.returnos-ui .returnos-drop__zone {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: var(--ros-space-5);
+	border: 1.5px dashed var(--ros-line-strong);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface-2);
+	text-align: center;
+	transition: border-color var(--ros-dur) var(--ros-ease), background-color var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-drop__icon,
+.returnos-ui .returnos-drop__prompt {
+	display: none;
+}
+
+.returnos-ui .returnos-drop__zone.is-enhanced .returnos-drop__icon {
+	display: grid;
+	place-items: center;
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-drop__zone.is-enhanced .returnos-drop__prompt {
+	display: block;
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-drop__zone.is-enhanced input[type="file"] {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.returnos-ui .returnos-drop__zone.is-enhanced:hover,
+.returnos-ui .returnos-drop__zone.is-dragover {
+	border-color: var(--ros-accent);
+	background: var(--ros-info-bg);
+}
+
+.returnos-ui .returnos-drop__zone.is-enhanced:focus-within {
+	border-color: var(--ros-accent);
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .returnos-drop__name {
+	font-weight: var(--ros-weight-bold);
+	overflow-wrap: anywhere;
+}
+
+.returnos-ui .returnos-drop__name:empty {
+	display: none;
+}
+
+/* Send and Cancel. The button keeps the theme's own look. */
+.returnos-ui .returnos-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ros-space-3) var(--ros-space-5);
+	margin-block: var(--ros-space-2) 0;
+}
+
+.returnos-ui .returnos-actions .button {
+	margin: 0;
+}
+
+.returnos-ui .returnos-cancel {
+	color: var(--ros-ink-2);
+}
+
+@container returnos-request (max-width: 480px) {
+
+	.returnos-ui .returnos-actions {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: center;
+	}
+
+	.returnos-ui .returnos-actions .returnos-actions__submit {
+		inline-size: 100%;
+	}
+}
+
+
+/* Exchange, inside an item card: what was paid, the pick, today's price. */
+.returnos-ui .returnos-swap__paid {
+	flex: 1 0 100%;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-swap__pick {
+	display: flex;
+	flex: 1 1 20em;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ros-space-2) var(--ros-space-3);
+	min-inline-size: 0;
+}
+
+.returnos-ui .returnos-swap__price {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-swap__error {
+	flex: 1 0 100%;
+	color: var(--ros-danger);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-item:has(.returnos-swap__error) {
+	border-color: var(--ros-danger);
+}
+
+/* Exchange, after "What would you like?": coupon, Check price, the summary. */
+.returnos-ui .returnos-exchange {
+	margin-block: calc(-1 * var(--ros-space-4)) var(--ros-space-8);
+}
+
+.returnos-ui .returnos-request-form.returnos-js:not(.is-exchange) .returnos-exchange {
+	display: none;
+}
+
+.returnos-ui .returnos-exchange__how {
+	margin-block: 0 var(--ros-space-4);
+}
+
+.returnos-ui .returnos-exchange__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--ros-space-3) var(--ros-space-4);
+}
+
+.returnos-ui .returnos-request-form .returnos-exchange__coupon {
+	flex: 0 1 16em;
+	margin: 0;
+}
+
+.returnos-ui .returnos-exchange__check {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ros-space-2) var(--ros-space-3);
+	margin: 0;
+}
+
+.returnos-ui .returnos-exchange__check .button,
+.returnos-ui .returnos-exchange__check .description {
+	margin: 0;
+}
+
+.returnos-ui .returnos-quote {
+	margin-block-start: var(--ros-space-5);
+	padding-block: var(--ros-space-4);
+	padding-inline: var(--ros-space-5);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface-2);
+}
+
+.returnos-ui .returnos-quote:focus {
+	outline: 2px solid transparent;
+}
+
+.returnos-ui .returnos-quote:focus-visible {
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .returnos-quote__title {
+	margin-block: 0 var(--ros-space-3);
+	font-size: var(--ros-text-lg);
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-quote__errors {
+	margin-block: 0 var(--ros-space-3);
+	margin-inline: 0;
+	padding-block: var(--ros-space-2);
+	padding-inline: var(--ros-space-4);
+	border-radius: var(--ros-radius);
+	background: var(--ros-danger-bg);
+	color: var(--ros-danger-fg);
+	font-size: var(--ros-text-sm);
+	list-style: none;
+}
+
+.returnos-ui .returnos-quote__rows {
+	margin: 0;
+}
+
+.returnos-ui .returnos-quote__row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--ros-space-4);
+	padding-block: var(--ros-space-2);
+	border-block-end: 1px solid var(--ros-line);
+}
+
+.returnos-ui .returnos-quote__row dt {
+	min-inline-size: 0;
+	font-weight: var(--ros-weight);
+	overflow-wrap: anywhere;
+}
+
+.returnos-ui .returnos-quote__row dd {
+	flex: none;
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.returnos-ui .returnos-quote__qty {
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-quote__note {
+	display: block;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-xs);
+}
+
+.returnos-ui .returnos-quote__total {
+	padding-block-start: var(--ros-space-3);
+	border-block-end: 0;
+	font-size: var(--ros-text-lg);
+}
+
+.returnos-ui .returnos-quote__total dt,
+.returnos-ui .returnos-quote__total dd {
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-quote__plain {
+	margin-block: 0 var(--ros-space-2);
+}
+
+.returnos-ui .returnos-quote__foot {
+	margin-block: var(--ros-space-2) 0;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-xs);
+}
+
+/* Exchange, on the status page: its terms under the items. */
+.returnos-ui .returnos-status__terms {
+	margin-block-start: var(--ros-space-3);
+}
+
+.returnos-ui .returnos-status__row--why .returnos-status__row-value {
+	white-space: normal;
+}
+
+/* ==========================================================================
+   Status page: hero, the progress road, cards.
+   ========================================================================== */
+
+.returnos-status {
+	container-type: inline-size;
+	container-name: returnos-status;
+	margin-block: 0 2em;
+}
+
+.returnos-ui .returnos-status__hero {
+	margin-block: 0 var(--ros-space-6);
+}
+
+.returnos-ui .returnos-status__eyebrow {
+	margin-block: 0 4px;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-status__title {
+	margin-block: 0 var(--ros-space-2);
+	font-size: 1.75em;
+	font-weight: var(--ros-weight-bold);
+	line-height: 1.2;
+}
+
+.returnos-ui .returnos-status__note {
+	margin-block: 0 var(--ros-space-2);
+	color: var(--ros-ink-2);
+	font-size: 1.05em;
+}
+
+.returnos-ui .returnos-status__meta {
+	margin: 0;
+	color: var(--ros-ink-3);
+	font-size: var(--ros-text-sm);
+}
+
+/* The progress road: dots joined by a line. Done is filled green with a check,
+   the current step is ringed, what is left is muted. */
+.returnos-ui .returnos-road {
+	display: flex;
+	margin-block: 0 var(--ros-space-5);
+	margin-inline: 0;
+	padding-block: var(--ros-space-5);
+	padding-inline: var(--ros-space-3);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	list-style: none;
+}
+
+.returnos-ui .returnos-road__step {
+	position: relative;
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--ros-space-2);
+	min-inline-size: 0;
+	margin: 0;
+	color: var(--ros-ink-2);
+	font-size: 0.875em;
+	line-height: 1.35;
+	text-align: center;
+}
+
+/* The line back to the previous step, stopping short of both dots. */
+.returnos-ui .returnos-road__step + .returnos-road__step::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 11px;
+	inset-inline-end: calc(50% + 16px);
+	inline-size: calc(100% - 32px);
+	block-size: 2px;
+	border-radius: 2px;
+	background: var(--ros-line-strong);
+}
+
+.returnos-ui .returnos-road__step--done + .returnos-road__step::before {
+	background: var(--ros-success);
+}
+
+.returnos-ui .returnos-road__dot {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	box-sizing: border-box;
+	inline-size: 24px;
+	block-size: 24px;
+	border: 2px solid var(--ros-line-strong);
+	border-radius: 50%;
+	background: var(--ros-surface);
+}
+
+.returnos-ui .returnos-road__step--done .returnos-road__dot {
+	border-color: var(--ros-success);
+	background: var(--ros-success);
+}
+
+/* A check mark never mirrors, so it is drawn, not built from borders. */
+.returnos-ui .returnos-road__step--done .returnos-road__dot::after {
+	content: "";
+	inline-size: 12px;
+	block-size: 12px;
+	background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.returnos-ui .returnos-road__step--current .returnos-road__dot {
+	border-color: var(--ros-accent);
+	box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.14);
+	animation: returnos-pulse 2.4s var(--ros-ease) infinite;
+}
+
+.returnos-ui .returnos-road__step--current .returnos-road__dot::after {
+	content: "";
+	inline-size: 8px;
+	block-size: 8px;
+	border-radius: 50%;
+	background: var(--ros-accent);
+}
+
+.returnos-ui .returnos-road__step--done .returnos-road__label {
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-road__step--current .returnos-road__label {
+	color: var(--ros-ink);
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-road__step--todo .returnos-road__label {
+	color: var(--ros-ink-3);
+}
+
+@keyframes returnos-pulse {
+
+	0% {
+		box-shadow: 0 0 0 0 rgba(24, 95, 165, 0.32);
+	}
+
+	70% {
+		box-shadow: 0 0 0 9px rgba(24, 95, 165, 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgba(24, 95, 165, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.returnos-ui .returnos-road__step--current .returnos-road__dot {
+		animation: none;
+	}
+}
+
+/* Narrow: the road stands upright. */
+@container returnos-status (max-width: 480px) {
+
+	.returnos-ui .returnos-road {
+		flex-direction: column;
+		gap: var(--ros-space-5);
+		padding-inline: var(--ros-space-4);
+	}
+
+	.returnos-ui .returnos-road__step {
+		flex-direction: row;
+		gap: var(--ros-space-3);
+		text-align: start;
+	}
+
+	.returnos-ui .returnos-road__step + .returnos-road__step::before {
+		inset-block: auto calc(100% + 4px);
+		inset-inline: 11px auto;
+		inline-size: 2px;
+		block-size: calc(var(--ros-space-5) - 8px);
+	}
+}
+
+/* Cards. */
+.returnos-ui .returnos-status__card {
+	margin-block: 0 var(--ros-space-4);
+	padding: var(--ros-space-5);
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius-lg);
+	background: var(--ros-surface);
+	box-shadow: var(--ros-shadow);
+}
+
+.returnos-ui .returnos-status__card > :last-child {
+	margin-block-end: 0;
+}
+
+.returnos-ui .returnos-status__card h3 {
+	margin-block: 0 var(--ros-space-3);
+	font-size: 1em;
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-status__card h4 {
+	margin-block: var(--ros-space-4) 6px;
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-status__card address {
+	font-style: normal;
+}
+
+.returnos-ui .returnos-status__why {
+	border-color: var(--ros-danger-bg);
+	background: var(--ros-danger-bg);
+	color: var(--ros-danger-fg);
+}
+
+.returnos-ui .returnos-status__action {
+	margin-block: 0 var(--ros-space-5);
+}
+
+.returnos-ui .returnos-status__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.returnos-ui .returnos-status__items li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--ros-space-3);
+	margin: 0;
+	padding-block: 10px;
+	border-block-end: 1px solid var(--ros-line);
+}
+
+.returnos-ui .returnos-status__items li:first-child {
+	padding-block-start: 0;
+}
+
+.returnos-ui .returnos-status__items li:last-child {
+	border-block-end: 0;
+}
+
+.returnos-ui .returnos-status__qty {
+	flex: none;
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-status__row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--ros-space-3);
+	margin-block: var(--ros-space-3) 0;
+	padding-block-start: var(--ros-space-3);
+	border-block-start: 1px solid var(--ros-line);
+}
+
+.returnos-ui .returnos-status__row-label {
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-status__row-value {
+	font-weight: var(--ros-weight-bold);
+}
+
+/* The label download: icon, text, chevron. */
+.returnos-ui .returnos-download {
+	display: flex;
+	align-items: center;
+	gap: var(--ros-space-3);
+	margin-block: 0 var(--ros-space-4);
+	padding-block: var(--ros-space-3);
+	padding-inline: 14px;
+	border: 1px solid var(--ros-line);
+	border-radius: var(--ros-radius);
+	color: inherit;
+	text-decoration: none;
+	transition: border-color var(--ros-dur) var(--ros-ease), background-color var(--ros-dur) var(--ros-ease);
+}
+
+.returnos-ui .returnos-download:hover,
+.returnos-ui .returnos-download:focus-visible {
+	border-color: var(--ros-line-strong);
+	background: var(--ros-surface-2);
+	color: inherit;
+}
+
+.returnos-ui .returnos-download:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .returnos-download__icon {
+	display: grid;
+	place-items: center;
+	flex: none;
+	inline-size: 36px;
+	block-size: 36px;
+	border-radius: var(--ros-radius);
+	background: var(--ros-surface-2);
+	color: var(--ros-ink-2);
+}
+
+.returnos-ui .returnos-download__text {
+	flex: 1 1 auto;
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-download .returnos-chevron {
+	flex: none;
+	color: var(--ros-ink-3);
+}
+
+/* The store credit code, with Copy (shown by front.js). */
+.returnos-ui .returnos-coupon {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ros-space-3);
+	margin-block: 0 var(--ros-space-3);
+	padding-block: var(--ros-space-3);
+	padding-inline: 14px;
+	border: 1.5px dashed var(--ros-line-strong);
+	border-radius: var(--ros-radius);
+	background: var(--ros-surface-2);
+}
+
+.returnos-ui .returnos-coupon__code {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--ros-font-mono);
+	font-size: 1.25em;
+	letter-spacing: 0.04em;
+	word-break: break-all;
+	user-select: all;
+}
+
+.returnos-ui .returnos-copy {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	margin: 0;
+	padding-block: 6px;
+	padding-inline: 14px;
+	border: 1px solid var(--ros-line-strong);
+	border-radius: var(--ros-radius-pill);
+	background: var(--ros-surface);
+	box-shadow: none;
+	color: var(--ros-ink);
+	font: inherit;
+	font-size: var(--ros-text-sm);
+	font-weight: var(--ros-weight-bold);
+	line-height: 1.4;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.returnos-ui .returnos-copy:hover {
+	background: var(--ros-surface-3);
+	color: var(--ros-ink);
+}
+
+.returnos-ui .returnos-copy:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: var(--ros-focus);
+}
+
+.returnos-ui .returnos-copy.is-copied {
+	border-color: var(--ros-success);
+	color: var(--ros-success-fg);
+}
+
+.returnos-ui .returnos-copy[hidden] {
+	display: none;
+}
+
+.returnos-ui .returnos-status__amount {
+	margin-block: 0 var(--ros-space-2);
+	font-size: 1.1em;
+	font-weight: var(--ros-weight-bold);
+}
+
+.returnos-ui .returnos-status__credit-note {
+	margin-block: 0 var(--ros-space-3);
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-status__hint {
+	color: var(--ros-ink-2);
+	font-size: var(--ros-text-sm);
+}
+
+.returnos-ui .returnos-status__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ros-space-3);
+	margin-block-start: var(--ros-space-5);
+}
+
+.returnos-ui .returnos-status__back {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ros-space-2);
+}

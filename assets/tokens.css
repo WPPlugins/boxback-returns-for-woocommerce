@@ -1,0 +1,186 @@
+/**
+ * Boxback — design tokens, shared by admin.css and front.css.
+ *
+ * Calm and clean: white cards, hairline borders, soft tinted status pills,
+ * one strong dark primary action per screen. Everything is a custom property
+ * on our own wrapper classes, so nothing leaks into wp-admin or the theme.
+ *
+ * Direction: write logical properties only (margin-inline-*, inset-inline-*,
+ * padding-block-*, text-align: start/end). RTL then mirrors on its own.
+ */
+
+.returnos-wrap,
+.returnos-ui {
+	/* Type. Hebrew-friendly faces first; the plugin makes no outbound calls, so
+	   these are whatever the visitor's system or the site already has. */
+	--ros-font: "Heebo", "Assistant", "Rubik", system-ui, -apple-system, "Segoe UI", "Arial Hebrew", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--ros-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--ros-text-xs: 12px;
+	--ros-text-sm: 13px;
+	--ros-text: 14px;
+	--ros-text-lg: 16px;
+	--ros-text-xl: 20px;
+	--ros-text-2xl: 24px;
+	--ros-weight: 400;
+	--ros-weight-bold: 500;
+	--ros-leading: 1.55;
+
+	/* Ink and surfaces. */
+	--ros-ink: #1d1d1b;
+	--ros-ink-2: #5f5e5a;
+	--ros-ink-3: #6f6e69;
+	--ros-surface: #ffffff;
+	--ros-surface-2: #f7f6f3;
+	--ros-surface-3: #efede8;
+	--ros-line: rgba(29, 29, 27, 0.1);
+	--ros-line-strong: #8c8f94;
+
+	/* Actions. */
+	--ros-primary: #1d1d1b;
+	--ros-primary-hover: #3c3c3a;
+	--ros-on-primary: #ffffff;
+	--ros-accent: #185fa5;
+	--ros-focus: 0 0 0 2px #ffffff, 0 0 0 4px #185fa5;
+
+	/* Status tones: background tint + text. */
+	--ros-neutral-bg: #f1efe8;
+	--ros-neutral-fg: #5f5e5a;
+	--ros-info-bg: #e6f1fb;
+	--ros-info-fg: #0c447c;
+	--ros-warning-bg: #faeeda;
+	--ros-warning-fg: #633806;
+	--ros-success-bg: #eaf3de;
+	--ros-success-fg: #27500a;
+	--ros-success: #3b6d11;
+	--ros-danger-bg: #fcebeb;
+	--ros-danger-fg: #791f1f;
+	--ros-danger: #a32d2d;
+	--ros-pending-bg: #faeeda;
+	--ros-pending-fg: #633806;
+
+	/* Shape and space. */
+	--ros-radius-sm: 6px;
+	--ros-radius: 8px;
+	--ros-radius-lg: 12px;
+	--ros-radius-pill: 999px;
+	--ros-space-1: 4px;
+	--ros-space-2: 8px;
+	--ros-space-3: 12px;
+	--ros-space-4: 16px;
+	--ros-space-5: 20px;
+	--ros-space-6: 24px;
+	--ros-space-8: 32px;
+	--ros-shadow: 0 1px 2px rgba(29, 29, 27, 0.04);
+
+	/* Motion. */
+	--ros-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ros-dur: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.returnos-wrap,
+	.returnos-ui {
+		--ros-dur: 0ms;
+	}
+}
+
+/* Status pills, shared by both sides. The status map is the request state
+   machine's: pending, approved, received, paying, awaiting_payout,
+   awaiting_payment, completed, rejected, cancelled, needs_review. */
+.returnos-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-block: 2px;
+	padding-inline: 10px;
+	border-radius: var(--ros-radius-pill, 999px);
+	font-size: var(--ros-text-xs, 12px);
+	font-weight: var(--ros-weight-bold, 500);
+	line-height: 1.7;
+	white-space: nowrap;
+	background: var(--ros-neutral-bg, #f1efe8);
+	color: var(--ros-neutral-fg, #5f5e5a);
+}
+
+.returnos-badge::before {
+	content: "";
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	flex: none;
+}
+
+.returnos-badge--resolution::before,
+.returnos-badge--withdrawal::before {
+	display: none;
+}
+
+.returnos-badge--pending {
+	background: var(--ros-pending-bg, #faeeda);
+	color: var(--ros-pending-fg, #633806);
+}
+
+.returnos-badge--approved,
+.returnos-badge--received {
+	background: var(--ros-info-bg, #e6f1fb);
+	color: var(--ros-info-fg, #0c447c);
+}
+
+.returnos-badge--paying,
+.returnos-badge--awaiting_payout,
+.returnos-badge--awaiting_payment {
+	background: var(--ros-warning-bg, #faeeda);
+	color: var(--ros-warning-fg, #633806);
+}
+
+.returnos-badge--completed {
+	background: var(--ros-success-bg, #eaf3de);
+	color: var(--ros-success-fg, #27500a);
+}
+
+.returnos-badge--rejected,
+.returnos-badge--needs_review,
+.returnos-badge--error {
+	background: var(--ros-danger-bg, #fcebeb);
+	color: var(--ros-danger-fg, #791f1f);
+}
+
+.returnos-badge--cancelled,
+.returnos-badge--resolution,
+.returnos-badge--withdrawal {
+	background: var(--ros-neutral-bg, #f1efe8);
+	color: var(--ros-neutral-fg, #5f5e5a);
+}
+
+/* A chevron that points "back" in either direction. Markup: <span class="returnos-chevron" aria-hidden="true"></span>. */
+.returnos-chevron {
+	display: inline-block;
+	inline-size: 0.5em;
+	block-size: 0.5em;
+	border-block-start: 1.5px solid currentColor;
+	border-inline-start: 1.5px solid currentColor;
+	transform: rotate(-45deg);
+	vertical-align: 0.1em;
+}
+
+[dir="rtl"] .returnos-chevron,
+.rtl .returnos-chevron {
+	transform: rotate(45deg);
+}
+
+.returnos-chevron--forward {
+	transform: rotate(135deg);
+}
+
+[dir="rtl"] .returnos-chevron--forward,
+.rtl .returnos-chevron--forward {
+	transform: rotate(-135deg);
+}
+
+/* Codes, emails, amounts: keep their own direction inside translated text. */
+.returnos-ltr {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
